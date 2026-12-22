@@ -558,6 +558,9 @@ export function FarmersPage({ user, token, onSignOut, onNavigate, showCommits })
   const [formMessage, setFormMessage] = useState(null);
   const [busy, setBusy] = useState(false);
   const [activeCommitId, setActiveCommitId] = useState(null);
+  // Commit cards hide the Aadhar number until the organizer asks to see it, like the directory.
+  const [showCommitAadhar, setShowCommitAadhar] = useState(false);
+  const commitAadhar = (value) => (showCommitAadhar ? formatAadhar(value) : AADHAR_MASK);
   const [rejectingId, setRejectingId] = useState(null);
   const [rejectReason, setRejectReason] = useState("");
   const [addOpen, setAddOpen] = useState(false);
@@ -733,6 +736,16 @@ export function FarmersPage({ user, token, onSignOut, onNavigate, showCommits })
             <strong>{farmerTotal}</strong>{" "}
             {farmerTotal === 1 ? t("farmer") : t("farmers")}
           </span>
+          {commitsView && (
+            <button
+              type="button"
+              className={`directory-toggle${showCommitAadhar ? " is-on" : ""}`}
+              aria-pressed={showCommitAadhar}
+              onClick={() => setShowCommitAadhar((on) => !on)}
+            >
+              {showCommitAadhar ? t("Hide Aadhar") : t("Show Aadhar")}
+            </button>
+          )}
           {isOrganizer && !commitsView && (
             <button type="button" className="farmer-add-button" onClick={() => setAddOpen(true)}>
               {t("+ Add farmer")}
@@ -826,7 +839,7 @@ export function FarmersPage({ user, token, onSignOut, onNavigate, showCommits })
                                     </div>
                                     <div>
                                       <dt>{t("Aadhar Number")}</dt>
-                                      <dd>{formatAadhar(commit.aadhar_number)}</dd>
+                                      <dd>{commitAadhar(commit.aadhar_number)}</dd>
                                     </div>
                                     <div>
                                       <dt>{t("Submitted")}</dt>
@@ -927,7 +940,7 @@ export function FarmersPage({ user, token, onSignOut, onNavigate, showCommits })
                           </strong>
                           <span className="employee-phone">
                             {n(commit.employee_username) || t("Employee")} ({t("EMP")} {commit.emp_id}) ·{" "}
-                            {commit.phone_number} · {formatAadhar(commit.aadhar_number)}
+                            {commit.phone_number} · {commitAadhar(commit.aadhar_number)}
                           </span>
                           {commit.rejection_reason && (
                             <span className="commit-note">{t("Note:")} {commit.rejection_reason}</span>
@@ -985,7 +998,7 @@ export function FarmersPage({ user, token, onSignOut, onNavigate, showCommits })
                           </strong>
                           <span className="employee-phone">
                             {commit.phone_number} ·{" "}
-                            {formatAadhar(commit.aadhar_number)}
+                            {commitAadhar(commit.aadhar_number)}
                           </span>
                           {commit.status === "rejected" &&
                             commit.rejection_reason && (

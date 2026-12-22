@@ -258,3 +258,8 @@
 @media (prefers-reduced-motion: reduce) {
   .auth-shell * { animation: none !important; transition: none !important; }
 }
+
+/* Between 1101px and 1280px the links wrap onto a second row instead of scrolling sideways. */
+@media (min-width: 1101px) and (max-width: 1280px) {
+  .app-nav .app-links { flex-wrap: wrap; overflow-x: visible; }
+}

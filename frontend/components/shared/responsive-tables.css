@@ -1,10 +1,6 @@
 /* Phone widths: table rows become cards with a label per value. Larger screens are unchanged. */
 @media (max-width: 620px) {
-  .table-scroll table,
-  .table-wrap table,
-  .catalogue-table-wrap table,
-  .records-table-scroll table,
-  .farmers-directory-table-scroll table {
+  .app-main table {
     display: block;
     width: 100%;
     min-width: 0 !important;
@@ -12,11 +8,7 @@
     background: transparent;
   }
 
-  .table-scroll thead,
-  .table-wrap thead,
-  .catalogue-table-wrap thead,
-  .records-table-scroll thead,
-  .farmers-directory-table-scroll thead {
+  .app-main table thead {
     position: absolute;
     width: 1px;
     height: 1px;
@@ -24,20 +16,12 @@
     clip: rect(0 0 0 0);
   }
 
-  .table-scroll tbody,
-  .table-wrap tbody,
-  .catalogue-table-wrap tbody,
-  .records-table-scroll tbody,
-  .farmers-directory-table-scroll tbody {
+  .app-main table tbody {
     display: grid;
     gap: 12px;
   }
 
-  .table-scroll tr,
-  .table-wrap tr,
-  .catalogue-table-wrap tr,
-  .records-table-scroll tr,
-  .farmers-directory-table-scroll tr {
+  .app-main table tr {
     display: grid;
     gap: 6px;
     padding: 12px 14px;
@@ -46,26 +30,19 @@
     background: var(--bg-surface, #fff);
   }
 
-  .table-scroll td,
-  .table-wrap td,
-  .catalogue-table-wrap td,
-  .records-table-scroll td,
-  .farmers-directory-table-scroll td {
+  .app-main table td {
     display: flex;
     justify-content: space-between;
     align-items: baseline;
     gap: 12px;
+    min-width: 0;
     padding: 4px 0;
     border: 0;
     text-align: right;
     overflow-wrap: anywhere;
   }
 
-  .table-scroll td[data-label]:not([data-label=""])::before,
-  .table-wrap td[data-label]:not([data-label=""])::before,
-  .catalogue-table-wrap td[data-label]:not([data-label=""])::before,
-  .records-table-scroll td[data-label]:not([data-label=""])::before,
-  .farmers-directory-table-scroll td[data-label]:not([data-label=""])::before {
+  .app-main table td[data-label]:not([data-label=""])::before {
     content: attr(data-label);
     flex: none;
     max-width: 45%;
@@ -75,12 +52,14 @@
     text-align: left;
   }
 
-  .table-scroll td[colspan],
-  .table-wrap td[colspan],
-  .catalogue-table-wrap td[colspan],
-  .records-table-scroll td[colspan],
-  .farmers-directory-table-scroll td[colspan] {
+  .app-main table td[colspan] {
     display: block;
     text-align: left;
+  }
+
+  /* Action buttons inside a card take the full width so they are easy to tap. */
+  .app-main table td .btn,
+  .app-main table td button {
+    min-height: 44px;
   }
 }
