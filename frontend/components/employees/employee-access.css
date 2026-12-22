@@ -1,0 +1,114 @@
+.access-modal {
+  max-width: 640px;
+}
+
+.access-list {
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+  max-height: 52vh;
+  overflow-y: auto;
+}
+
+.access-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 12px 14px;
+  border: 1px solid #d9e3d6;
+  border-radius: 14px;
+  background: #fbfdf9;
+  transition: border-color 160ms ease, background 160ms ease;
+}
+
+.access-row.level-view {
+  border-color: #9ccf9a;
+}
+
+.access-row.level-edit {
+  border-color: #3f8f4a;
+  background: #f3faf3;
+}
+
+.access-company {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.access-company strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.access-company span {
+  font-size: 0.8rem;
+  color: #5c6b5a;
+}
+
+.access-segments {
+  display: inline-flex;
+  flex-shrink: 0;
+  padding: 3px;
+  border-radius: 999px;
+  background: #e8eee5;
+  gap: 2px;
+}
+
+.access-segment {
+  border: 0;
+  border-radius: 999px;
+  padding: 6px 11px;
+  font-size: 0.8rem;
+  background: transparent;
+  color: #3d4a3b;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.access-segment.active {
+  background: #ffffff;
+  color: #1f5a28;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+  font-weight: 600;
+}
+
+.access-segment:focus-visible {
+  outline: 2px solid #3f8f4a;
+  outline-offset: 2px;
+}
+
+.access-empty,
+.access-hint {
+  margin: 14px 0 0;
+  font-size: 0.9rem;
+  color: #5c6b5a;
+}
+
+.team-access-button {
+  margin-top: 8px;
+  font-size: 0.8rem;
+  padding: 6px 12px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .access-row,
+  .access-segment {
+    transition: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .access-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .access-segments {
+    justify-content: space-between;
+  }
+}

@@ -1,0 +1,1199 @@
+.records-page-turn {
+  min-width: 0;
+  animation: records-page-turn 480ms cubic-bezier(0.2, 0.72, 0.28, 1) both;
+  backface-visibility: hidden;
+  transform-origin: left center;
+}
+
+@keyframes records-page-turn {
+  from {
+    opacity: 0.55;
+    transform: perspective(1200px) rotateY(-9deg) translateX(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: perspective(1200px) rotateY(0) translateX(0);
+  }
+}
+
+.records-page {
+  display: grid;
+  gap: 11px;
+  color: #26223c;
+}
+
+.records-page-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 20px;
+  border: 1px solid #dcdce9;
+  border-radius: 13px;
+  background: #e5e5f4;
+}
+
+.records-page-heading h1 {
+  color: #231c45;
+  font-size: clamp(21px, 2.5vw, 27px);
+}
+
+.records-page-heading p {
+  margin: 4px 0 0;
+  color: #666475;
+  font-size: 11px;
+}
+
+.records-directory-heading {
+  min-height: 0;
+  padding: 14px 18px;
+}
+
+.records-directory-heading h1 {
+  font-size: clamp(20px, 2.2vw, 25px);
+}
+
+.records-directory-total {
+  display: grid;
+  justify-items: end;
+  gap: 1px;
+  flex: none;
+  color: #747381;
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.records-directory-total strong {
+  color: #312669;
+  font-size: 22px;
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+}
+
+.records-eyebrow {
+  display: block;
+  margin-bottom: 4px;
+  color: #6a6785;
+  font-size: 9px;
+  font-weight: 750;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.records-directory-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.records-village-tabs {
+  display: flex;
+  flex: 1 1 0;
+  min-width: 240px;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 6px 4px 10px;
+}
+
+.records-village-tabs button {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border: 1px solid #e3defa;
+  border-radius: 999px;
+  background: #fff;
+  color: #2a2163;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: transform 180ms, box-shadow 180ms;
+}
+
+.records-village-tabs button span {
+  padding: 0 7px;
+  border-radius: 999px;
+  background: #f1eefd;
+  color: #5b45e0;
+  font-size: 11px;
+}
+
+.records-village-tabs button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 16px rgba(48, 34, 120, 0.12);
+}
+
+.records-village-tabs button.active {
+  border-color: transparent;
+  background: #5b45e0;
+  color: #fff;
+  box-shadow: 0 3px 8px rgba(91, 69, 224, 0.28);
+}
+
+.records-village-tabs button.active span {
+  background: rgba(255, 255, 255, 0.22);
+  color: #fff;
+}
+
+.records-directory-tools input {
+  width: min(100%, 300px);
+  min-height: 40px;
+  padding: 8px 16px;
+  border: 1px solid #e3defa;
+  border-radius: 999px;
+  background: #fff;
+  font-size: 13px;
+}
+
+.records-village-list {
+  display: grid;
+  gap: 16px;
+  text-transform: uppercase;
+}
+
+.records-village-table-group {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid #ebe8f8;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 14px 34px rgba(48, 34, 120, 0.08);
+  animation: records-village-in 480ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+
+.records-village-table-group:nth-child(2) { animation-delay: 90ms; }
+.records-village-table-group:nth-child(3) { animation-delay: 180ms; }
+.records-village-table-group:nth-child(n + 4) { animation-delay: 260ms; }
+
+.records-village-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 18px;
+  background: #f1eefd;
+}
+
+.records-village-title {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.records-village-title h2 {
+  margin: 0;
+  overflow: hidden;
+  color: #171338;
+  font-size: 15px;
+  font-weight: 800;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.records-village-marker {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #ff5d73;
+  box-shadow: 0 0 0 4px rgba(255, 93, 115, 0.18);
+}
+
+.records-village-count {
+  flex: none;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: #fff;
+  color: #5b45e0;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.records-farmer-list-scroll {
+  overflow-x: auto;
+  border: 0;
+  border-radius: 0;
+  background: #fff;
+  box-shadow: none;
+}
+
+.app-main table.records-farmer-list {
+  width: 100%;
+  min-width: 1040px;
+  table-layout: fixed;
+  text-align: left;
+}
+
+.app-main table.records-farmer-list :is(th, td) {
+  padding: 11px 14px;
+  overflow: hidden;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+.app-main table.records-farmer-list thead th {
+  background: #2a2163;
+  color: #fff;
+  font-size: 11px;
+  letter-spacing: 0.05em;
+}
+
+.records-farmer-list th:nth-child(1) { width: 6%; }
+.records-farmer-list th:nth-child(2) { width: 12%; }
+.records-farmer-list th:nth-child(3) { width: 18%; }
+.records-farmer-list th:nth-child(4) { width: 12%; }
+.records-farmer-list th:nth-child(5) { width: 14%; }
+.records-farmer-list th:nth-child(6) { width: 11%; }
+.records-farmer-list th:nth-child(7) { width: 13%; }
+.records-farmer-list th:nth-child(8) { width: 14%; }
+
+.app-main table.records-farmer-list tbody td {
+  color: #322d52;
+  font-size: 13px;
+}
+
+.records-farmer-list tbody tr {
+  transition: background-color 160ms ease;
+  animation: records-village-row 420ms ease backwards;
+}
+
+.records-farmer-list tbody tr:nth-child(2) { animation-delay: 60ms; }
+.records-farmer-list tbody tr:nth-child(3) { animation-delay: 120ms; }
+.records-farmer-list tbody tr:nth-child(n + 4) { animation-delay: 180ms; }
+
+.records-farmer-list tbody tr:hover {
+  background: #f6f4ff;
+}
+
+.app-main table.records-farmer-list tbody td.records-serial-cell {
+  color: #8b86a8;
+  font-variant-numeric: tabular-nums;
+}
+
+.app-main table.records-farmer-list tbody td.records-farmer-name {
+  color: #171338;
+  font-weight: 800;
+}
+
+.records-avatar {
+  display: inline-grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  margin-right: 10px;
+  border-radius: 50%;
+  background: #5b45e0;
+  color: #fff;
+  font-size: 13px;
+  vertical-align: middle;
+}
+
+.records-id-chip {
+  padding: 3px 9px;
+  border-radius: 8px;
+  background: #f1eefd;
+  color: #3c2fa8;
+  font-weight: 700;
+}
+
+.records-view-farmer {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 13px;
+  border: 0;
+  border-radius: 999px;
+  background: #5b45e0;
+  color: #fff;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: transform 180ms, box-shadow 180ms;
+}
+
+.records-view-farmer span { transition: transform 180ms; }
+.records-view-farmer:hover { transform: translateY(-2px); box-shadow: 0 8px 16px rgba(91, 69, 224, 0.32); }
+.records-view-farmer:hover span { transform: translateX(3px); }
+
+@keyframes records-village-in { from { opacity: 0; transform: translateY(18px) scale(0.98); } }
+@keyframes records-village-row { from { opacity: 0; transform: translateX(-24px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .records-village-tabs button,
+  .records-village-table-group,
+  .records-farmer-list tbody tr,
+  .records-view-farmer span {
+    animation: none;
+    transition: none;
+  }
+}
+
+.records-view-farmer:focus-visible,
+.records-type-option:focus-visible {
+  outline: 3px solid rgba(82, 74, 139, 0.3);
+  outline-offset: 2px;
+}
+
+.records-back-link {
+  display: inline-block;
+  margin-bottom: 4px;
+  color: #595382;
+  font-size: 10px;
+}
+
+.records-detail-heading {
+  min-height: 0;
+  padding: 11px 16px;
+}
+
+.records-detail-heading h1 {
+  font-size: clamp(19px, 2vw, 23px);
+}
+
+.records-detail-heading p {
+  margin-top: 3px;
+  font-size: 10px;
+}
+
+.records-farmer-id {
+  color: #4a446c;
+  font-weight: 700;
+}
+
+.records-contact {
+  display: grid;
+  gap: 2px;
+  color: #4a446c;
+  font-size: 10px;
+  font-weight: 650;
+  text-align: right;
+}
+
+.records-detail-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(290px, 0.85fr);
+  align-items: start;
+  gap: 14px;
+}
+
+.records-ledger-card,
+.records-entry-card,
+.records-settlement {
+  min-width: 0;
+  padding: 14px;
+  border-color: #e2e2ea;
+  border-radius: 12px;
+  box-shadow: 0 5px 16px rgba(37, 34, 58, 0.035);
+}
+
+.records-ledger-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.records-ledger-heading h2,
+.records-entry-card h2 {
+  margin: 0;
+  color: #28233e;
+  font-size: 15px;
+}
+
+.records-ledger-heading .records-eyebrow,
+.records-entry-card .records-eyebrow {
+  margin-bottom: 3px;
+}
+
+.records-count,
+.records-settlement-date {
+  color: #828190;
+  font-size: 9px;
+}
+
+.records-table-scroll {
+  max-height: 470px;
+  border: 1px solid #e7e7ee;
+  border-radius: 9px;
+  scrollbar-color: #bcbbcd transparent;
+}
+
+.records-table {
+  min-width: 760px;
+  font-size: 10px;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.records-table th,
+.records-table td {
+  padding: 9px 10px;
+  font-size: 9.5px;
+  border-bottom: 1px solid #ececf1;
+}
+
+.records-table th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: #f4f4f8;
+  color: #6e6c7d;
+  font-size: 8.5px;
+  font-weight: 750;
+  letter-spacing: 0.045em;
+  text-transform: uppercase;
+}
+
+.records-table tbody tr {
+  background: #fff;
+  transition: background-color 140ms ease;
+}
+
+.records-table tbody tr:nth-child(even) {
+  background: #fafafc;
+}
+
+.records-table tbody tr:hover {
+  background: #efeff7;
+}
+
+.records-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.records-date-cell {
+  color: #6f6d7b !important;
+  white-space: nowrap;
+}
+
+.records-details-cell {
+  max-width: 240px;
+  color: #545263 !important;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.records-table-empty {
+  height: 74px;
+  color: #838290 !important;
+  font-size: 11px !important;
+  text-align: center;
+}
+
+.records-money-column,
+.records-amount-cell {
+  text-align: right !important;
+  white-space: nowrap;
+}
+
+.records-amount-cell {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  min-width: 96px;
+}
+
+.records-amount-cell.is-debit {
+  color: #b91c1c !important;
+}
+
+.records-amount-cell.is-credit,
+.records-settlement .is-credit {
+  color: #047857 !important;
+}
+
+.records-type-badge {
+  display: inline-block;
+  padding: 3px 7px;
+  border-radius: 999px;
+  background: #eeeef2;
+  color: #5a5866;
+  font-size: 8px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.type-loan {
+  background: #fbebea;
+  color: #a64b44;
+}
+
+.type-repayment,
+.type-yield {
+  background: #e6e4f3;
+  color: #3d327d;
+}
+
+.type-fertilizer {
+  background: #f1eafb;
+  color: #7156a6;
+}
+
+.type-labour,
+.type-harvesting {
+  background: #fff3dc;
+  color: #9c742c;
+}
+
+.records-type-picker {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.records-type-picker legend {
+  margin-bottom: 6px;
+  color: #545263;
+  font-size: 10px;
+  font-weight: 650;
+}
+
+.records-type-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.records-type-option {
+  min-height: 32px;
+  padding: 6px 9px;
+  border: 1px solid #e1e1e9;
+  border-radius: 7px;
+  background: #fbfbfc;
+  color: #585667;
+  font: inherit;
+  font-size: 10px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background-color 140ms ease,
+    border-color 140ms ease,
+    color 140ms ease,
+    box-shadow 140ms ease;
+}
+
+.records-type-option:hover {
+  border-color: #b7b4d0;
+  background: #f0f0f8;
+}
+
+.records-type-option.is-selected {
+  border-color: #3e3475;
+  background: #e8e7f4;
+  color: #2c235d;
+  box-shadow: inset 0 0 0 1px #3e3475;
+}
+
+.records-entry-card form {
+  margin-top: 12px;
+}
+
+.records-form-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 10px;
+}
+
+.records-form-wide {
+  grid-column: 1 / -1;
+}
+
+.records-entry-card label {
+  min-width: 0;
+  gap: 4px;
+  color: #545263;
+  font-size: 9px;
+  font-weight: 650;
+}
+
+.records-entry-card input,
+.records-entry-card select {
+  min-width: 0;
+  min-height: 36px;
+  padding: 7px 9px;
+  border: 1px solid #e0dfe7;
+  border-radius: 8px;
+  background: #fbfbfd;
+  color: #37334a;
+  font-size: 10px;
+  transition: border-color 140ms ease, box-shadow 140ms ease, background-color 140ms ease;
+}
+
+.records-entry-card input:focus,
+.records-entry-card select:focus {
+  border-color: #6f699d;
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(82, 74, 139, 0.12);
+  outline: 0;
+}
+
+.records-entry-card .btn {
+  min-height: 38px;
+  font-size: 10px;
+}
+
+.records-form-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-column: 1 / -1;
+  gap: 10px;
+}
+
+.records-optional {
+  color: #858491;
+  font-size: 9px;
+  font-weight: 450;
+}
+
+.records-cost-hint {
+  margin: -2px 0 0;
+  color: #747282;
+  font-size: 9px;
+}
+
+.records-settlement {
+  display: grid;
+  gap: 12px;
+}
+
+.records-settlement .records-ledger-heading {
+  margin: 0;
+}
+
+.records-settlement-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 24px;
+}
+
+.records-settlement-grid > span {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 0;
+  border-bottom: 1px solid #ededf1;
+  color: #686676;
+  font-size: 10px;
+}
+
+.records-settlement-grid strong {
+  color: #37344b;
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.records-total-due {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 13px;
+  border-radius: 9px;
+  background: #1e1647;
+  color: #fff;
+}
+
+.records-total-due strong {
+  font-size: 10px;
+}
+
+.records-total-due b {
+  font-size: 17px;
+  font-variant-numeric: tabular-nums;
+}
+
+.records-total-due.is-credit {
+  background: #e8e7f4;
+  color: #342972;
+}
+
+.records-empty {
+  padding: 18px 14px;
+  border: 1px dashed #dddde7;
+  border-radius: 10px;
+  background: #fbfbfd;
+  color: #838290;
+  font-size: 10px;
+  text-align: center;
+}
+
+.records-ledger-empty {
+  padding: 30px 14px;
+}
+
+@media (max-width: 1000px) {
+  .records-detail-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .records-entry-card {
+    order: -1;
+  }
+
+  .records-entry-card form {
+    max-width: 760px;
+  }
+}
+
+@media (max-width: 720px) {
+  .records-settlement-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 520px) {
+  .records-page-heading,
+  .records-ledger-heading {
+    align-items: flex-start;
+  }
+
+  .records-page-heading {
+    padding: 14px;
+  }
+
+  .records-detail-heading {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .records-contact {
+    text-align: left;
+  }
+
+  .records-directory-tools {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .records-directory-total {
+    justify-items: start;
+    align-content: center;
+  }
+
+  .records-directory-tools input {
+    width: 100%;
+  }
+
+  .records-form-fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .records-form-wide,
+  .records-form-pair {
+    grid-column: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .records-page-turn {
+    animation: none;
+  }
+
+  .records-farmer-list tbody tr,
+  .records-view-farmer,
+  .records-type-option,
+  .records-table tbody tr,
+  .records-entry-card input,
+  .records-entry-card select {
+    transition: none;
+  }
+}
+
+.records-directory-page,
+.records-village-list { grid-template-columns: minmax(0, 1fr); }
+.records-directory-tools { align-items: flex-start; }
+.records-village-tabs { flex-wrap: wrap; overflow: visible; }
+.app-main table.records-farmer-list { min-width: 0; }
+.app-main table.records-farmer-list :is(th, td) {
+  padding-inline: 10px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.app-main table.records-farmer-list .records-view-farmer { white-space: nowrap; }
+
+@media (max-width: 1100px) {
+  .app-main table.records-farmer-list :is(th, td) { padding-inline: 6px; font-size: 11px; }
+  .records-avatar { display: none; }
+  .records-view-farmer { padding: 6px 8px; font-size: 10px; }
+}
+
+@media (max-width: 720px) {
+  .app-main table.records-farmer-list { min-width: 760px; }
+}
+
+.records-farmer-list th:nth-child(1) { width: 5%; }
+.records-farmer-list th:nth-child(2) { width: 13%; }
+.records-farmer-list th:nth-child(3) { width: 19%; }
+.records-farmer-list th:nth-child(4) { width: 12%; }
+.records-farmer-list th:nth-child(5) { width: 12%; }
+.records-farmer-list th:nth-child(6) { width: 10%; }
+.records-farmer-list th:nth-child(7) { width: 13%; }
+.records-farmer-list th:nth-child(8) { width: 16%; }
+.records-id-chip { white-space: nowrap; }
+.app-main table.records-farmer-list td.records-farmer-action-cell { text-overflow: clip; padding-inline: 4px; }
+
+@media (max-width: 1100px) {
+  .records-id-chip { padding: 0; background: none; }
+  .records-farmer-list th:nth-child(2) { width: 15%; }
+  .records-farmer-list th:nth-child(3) { width: 18%; }
+  .records-farmer-list th:nth-child(8) { width: 15%; }
+  .app-main table.records-farmer-list thead th:first-child { padding-inline: 2px; white-space: nowrap; }
+}
+
+.app-main .records-detail-heading .records-back-link { font-size: 13px; }
+.app-main .records-detail-heading p { font-size: 13px; }
+.records-contact { justify-items: end; gap: 8px; font-size: 13px; }
+.records-due-badge {
+  display: grid;
+  justify-items: end;
+  padding: 10px 18px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.14);
+}
+.app-main .records-due-badge small { color: #e4e0ff; font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; }
+.app-main .records-due-badge strong { color: #fff; font-size: 26px; }
+
+.app-main table.records-table thead th {
+  background: #2a2163;
+  color: #fff;
+  font-size: 11px;
+}
+.app-main table.records-table tbody td { padding-block: 13px; font-size: 13.5px; }
+.app-main table.records-table .records-type-badge { font-size: 11px; }
+.app-main .records-count,
+.app-main .records-settlement-date,
+.app-main .records-cost-hint,
+.app-main .records-optional,
+.app-main .records-type-picker legend { font-size: 12px; }
+.app-main .records-type-option { font-size: 13px; }
+.app-main .records-entry-card button[type="submit"] { font-size: 14px; }
+.app-main .records-settlement-grid > span { font-size: 13px; }
+.app-main .records-settlement-grid strong { font-size: 14px; }
+.app-main .records-total-due strong { font-size: 14px; }
+.app-main .records-total-due b { font-size: 24px; }
+
+@media (max-width: 520px) {
+  .records-contact, .records-due-badge { justify-items: start; }
+}
+
+.records-detail-stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: 11px; }
+.records-ledger-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.records-action {
+  padding: 10px 20px;
+  border: 0;
+  border-radius: 999px;
+  background: #ece7ff;
+  color: #3b2aa0;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 180ms, box-shadow 180ms;
+}
+.records-action:hover { transform: translateY(-2px); box-shadow: 0 8px 16px rgba(48, 34, 120, 0.16); }
+.records-action.is-add,
+.records-action.is-update { background: #5b45e0; color: #fff; }
+
+.app-main table.records-table tbody tr.is-selectable { cursor: pointer; }
+.app-main table.records-table tbody tr.is-selected { background: #ece7ff; cursor: pointer; }
+.app-main table.records-table .records-select-column { width: 64px; text-align: center; }
+.records-select-column input { width: 17px; height: 17px; accent-color: #5b45e0; }
+.app-main table.records-table-money { min-width: 900px; table-layout: auto; }
+
+dialog.records-modal {
+  width: min(560px, calc(100vw - 32px));
+  max-height: calc(100vh - 32px);
+  margin: auto;
+  padding: 0;
+  overflow-y: auto;
+  border: 0;
+  border-radius: 28px;
+  background: #fff;
+  color: #26223c;
+  box-shadow: 0 30px 70px rgba(12, 8, 40, 0.4);
+  animation: records-pop 320ms cubic-bezier(0.2, 1.3, 0.3, 1) both;
+}
+dialog.records-modal::backdrop { background: rgba(23, 19, 56, 0.55); backdrop-filter: blur(6px); }
+.records-modal-body { padding: 24px; }
+.records-modal-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+.records-modal-head h2 { margin: 0; }
+.records-modal-head button { width: 36px; height: 36px; flex: none; border: 0; border-radius: 50%; background: #f1eefd; color: #2a2163; font-size: 22px; cursor: pointer; }
+
+@keyframes records-pop { from { opacity: 0; transform: translateY(30px) scale(0.95); } }
+
+@media (prefers-reduced-motion: reduce) {
+  dialog.records-modal, .records-action { animation: none; transition: none; }
+}
+
+.records-modal.records-entry-card label,
+.records-modal.records-entry-card .records-eyebrow { font-size: 12.5px; }
+.records-modal.records-entry-card input,
+.records-modal.records-entry-card select { font-size: 14px; }
+
+.records-back-pill {
+  justify-self: start;
+  padding: 7px 15px;
+  border: 1px solid #e3defa;
+  border-radius: 999px;
+  background: #fff;
+  color: #3b2aa0;
+  font-size: 12.5px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.records-profile {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 22px;
+  padding: 24px 28px;
+  border-radius: 26px;
+  background: #171338;
+  box-shadow: 0 18px 40px rgba(48, 34, 120, 0.22);
+  color: #fff;
+  text-transform: uppercase;
+}
+.records-profile-avatar {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 84px;
+  height: 84px;
+  border: 4px solid rgba(255, 255, 255, 0.2);
+  border-radius: 24px;
+  background: #ffb627;
+  color: #fff;
+  font-size: 36px;
+  font-weight: 800;
+}
+.records-profile-main { flex: 1; min-width: 260px; }
+.records-profile h1 { margin: 0 0 12px; color: #fff; font-size: 30px; line-height: 1.15; overflow-wrap: anywhere; }
+.records-profile dl { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; }
+.records-profile dl div { padding: 7px 14px; border-radius: 14px; background: rgba(255, 255, 255, 0.12); }
+.records-profile dt { color: #bcb6ee; font-size: 10px; font-weight: 700; letter-spacing: 0.08em; }
+.records-profile dd { margin: 2px 0 0; font-size: 14px; font-weight: 800; }
+.records-profile-due {
+  display: grid;
+  gap: 2px;
+  padding: 16px 24px;
+  border-radius: 20px;
+  background: #fff;
+  text-align: right;
+}
+.records-profile-due small { color: #6b648f; font-size: 11px; font-weight: 800; letter-spacing: 0.08em; }
+.records-profile-due strong { color: #171338; font-size: 30px; }
+
+.records-period-note { display: block; margin-top: 2px; color: #8b86a8; font-size: 11px; }
+
+.records-totals {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin: 14px 0 0;
+}
+.records-totals div { padding: 14px 18px; border-radius: 16px; background: #f4f2ff; }
+.records-totals dt { color: #6b648f; font-size: 11px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; }
+.records-totals dd { margin: 4px 0 0; color: #171338; font-size: 22px; font-weight: 800; overflow-wrap: anywhere; }
+.records-totals dd.is-interest { color: #c2410c; }
+.records-totals dd.is-repaid { color: #12855a; }
+.records-totals div.is-grand { background: #171338; }
+.records-totals div.is-grand dt { color: #bcb6ee; }
+.records-totals div.is-grand dd { color: #fff; }
+
+@media (max-width: 720px) {
+  .records-totals { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .records-profile-due { width: 100%; text-align: left; }
+}
+
+.app-main table.records-table-money th:nth-child(4),
+.app-main table.records-table-money td:nth-child(4) { width: 90px; white-space: nowrap; }
+.app-main table.records-table-money th:nth-child(5),
+.app-main table.records-table-money td:nth-child(5) { width: 150px; }
+.app-main table.records-table-money.has-select th:nth-child(5),
+.app-main table.records-table-money.has-select td:nth-child(5) { width: 90px; }
+.app-main table.records-table-money.has-select th:nth-child(6),
+.app-main table.records-table-money.has-select td:nth-child(6) { width: 150px; }
+
+.records-totals { gap: 14px; margin-top: 18px; }
+.records-totals div {
+  position: relative;
+  padding: 16px 20px 16px 24px;
+  border: 1px solid #e6e8f0;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+  overflow: hidden;
+}
+.records-totals div::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 5px;
+  background: #334155;
+}
+.records-totals dt { color: #64748b; font-size: 11px; letter-spacing: 0.08em; }
+.records-totals dd { color: #0f172a; font-size: 24px; font-variant-numeric: tabular-nums; }
+.records-totals div:nth-child(1)::before { background: #1e3a8a; }
+.records-totals div:nth-child(2)::before { background: #b45309; }
+.records-totals dd.is-interest { color: #b45309; }
+.records-totals div:nth-child(4)::before { background: #047857; }
+.records-totals dd.is-repaid { color: #047857; }
+.records-totals div.is-grand { border-color: #0f172a; background: #0f172a; }
+.records-totals div.is-grand::before { background: #fbbf24; }
+.records-totals div.is-grand dt { color: #cbd5e1; }
+.records-totals div.is-grand dd { color: #fff; }
+
+.records-totals { gap: 10px; margin-top: 14px; }
+.records-totals div { padding: 9px 14px 9px 17px; border-radius: 10px; }
+.records-totals div::before { width: 4px; }
+.records-totals dt { font-size: 10px; }
+.records-totals dd { margin-top: 2px; font-size: 17px; }
+
+.message.has-close { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.message-ok { flex: none; padding: 5px 16px; border: 0; border-radius: 999px; background: #047857; color: #fff; font: inherit; font-size: 12.5px; font-weight: 800; cursor: pointer; }
+.message.error .message-ok { background: #b91c1c; }
+
+.records-profile { gap: 16px; padding: 14px 22px; border-radius: 20px; }
+.records-profile-avatar { width: 56px; height: 56px; border-width: 3px; border-radius: 16px; font-size: 24px; }
+.records-profile h1 { margin-bottom: 8px; font-size: 24px; }
+.records-profile dl { gap: 8px; }
+.records-profile dl div { padding: 4px 11px; border-radius: 10px; }
+.records-profile dd { font-size: 13px; }
+.records-profile-due { padding: 9px 18px; border-radius: 14px; }
+.records-profile-due strong { font-size: 24px; }
+
+.app-main .records-page .records-amount-cell.is-debit { color: #b91c1c; }
+.app-main .records-page .records-amount-cell.is-credit { color: #047857; }
+
+.records-equation { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px; margin-top: 14px; }
+.records-equation > div { min-width: 120px; padding: 7px 13px; border: 1px solid #e6e8f0; border-radius: 10px; background: #fff; }
+.records-equation > span { color: #64748b; font-size: 18px; font-weight: 800; }
+.records-equation small { display: block; color: #64748b; font-size: 10px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; }
+.records-equation strong { font-size: 16px; font-variant-numeric: tabular-nums; }
+.records-equation .is-debit strong { color: #b91c1c; }
+.records-equation .is-credit strong { color: #047857; }
+.records-equation .is-result.is-debit { border-color: #fecaca; background: #fef2f2; }
+.records-equation .is-result.is-credit { border-color: #a7f3d0; background: #ecfdf5; }
+.records-equation .is-result strong { font-size: 18px; }
+.app-main .records-page table.records-table tbody td.records-amount-cell.is-debit { color: #b91c1c; }
+.app-main .records-page table.records-table tbody td.records-amount-cell.is-credit { color: #047857; }
+
+.records-action.is-delete { background: #fee2e2; color: #b91c1c; }
+.records-action:disabled { opacity: 0.6; cursor: wait; }
+.records-archive { margin-top: 11px; }
+.app-main table.records-archive-table tbody td { color: #64748b; }
+
+.app-main .records-page table :is(th, td),
+.app-main .records-page table td.records-amount-cell,
+.app-main .records-page table .records-money-column,
+.app-main .records-page table td.records-details-cell,
+.app-main .records-directory-page table :is(th, td) { text-align: center !important; }
+.app-main .records-page table td.records-farmer-name { text-align: left !important; }
+
+.records-added-by { display: inline-grid; justify-items: center; line-height: 1.25; text-transform: uppercase; }
+.records-added-by strong { color: #171338; font-size: 13px; }
+.records-added-by small { color: #6b648f; font-size: 10.5px; font-weight: 700; }
+
+.farmer-overview { display: grid; gap: 12px; }
+.farmer-overview-section { padding: 14px 16px; }
+.farmer-overview-open { color: #3b2aa0; font-size: 13px; font-weight: 800; text-decoration: none; white-space: nowrap; }
+.farmer-overview-open:hover { text-decoration: underline; }
+.app-main .farmer-overview table.records-table thead th { background: #2a2163; color: #fff; text-align: center; font-size: 11px; }
+.app-main .farmer-overview table.records-table tbody td { text-align: center; font-size: 13px; }
+.app-main .farmer-overview table.records-table td.records-details-cell { text-align: center; }
+
+.records-note {
+  display: inline-block;
+  max-width: 180px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  vertical-align: middle;
+  transition: max-width 200ms ease;
+}
+.records-note:hover {
+  max-width: min(560px, 90vw);
+  overflow: visible;
+  white-space: normal;
+  word-break: break-word;
+  position: relative;
+  z-index: 5;
+  padding: 6px 10px;
+  margin: -6px -10px;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 10px 24px rgba(37, 34, 58, 0.18);
+}
+@media (prefers-reduced-motion: reduce) { .records-note { transition: none; } }
+
+.app-main table.records-table :is(th, td),
+.app-main table.records-table td.records-amount-cell,
+.app-main table.records-table td.records-details-cell,
+.app-main table.records-table .records-money-column,
+.app-main table.records-table .records-note,
+.app-main .farmer-overview table :is(th, td),
+.app-main .farmer-overview table .records-note {
+  text-align: center !important;
+}
+.app-main table.records-table .records-note { display: inline-block; }
+
+.records-form-hint-total { font-weight: 800; color: #3b2aa0; }
+
+.records-profile {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 10px 14px;
+  padding: 12px 16px;
+}
+.records-profile-main { display: contents; }
+.records-profile-avatar { grid-column: 1; grid-row: 1; width: 44px; height: 44px; border-width: 3px; border-radius: 14px; font-size: 19px; }
+.records-profile h1,
+.book-spread-wide .book-page-left .records-profile h1 { grid-column: 2; grid-row: 1; margin: 0; font-size: 20px; }
+.records-profile dl { grid-column: 1 / -1; grid-row: 2; gap: 6px; }
+.records-profile dl div { padding: 3px 10px; border-radius: 10px; }
+.records-profile-due { grid-column: 1 / -1; grid-row: 3; justify-self: start; padding: 8px 16px; border-radius: 14px; text-align: left; }
+.records-profile-due strong { font-size: 22px; }
+
+.section-analysis { display: grid; gap: 12px; margin: 14px 0 6px; }
+.section-analysis-head h2 { margin: 0; font-size: 18px; }
+.section-analysis-head p { margin: 2px 0 0; color: #6b6890; font-size: 13px; }
+.section-analysis-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; }
+.section-analysis-card { display: grid; gap: 4px; padding: 12px 14px; border: 1px solid #e6e1f5; border-radius: 12px; background: #faf9fd; }
+.section-analysis-card small { color: #6b6890; font-size: 11px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; }
+.section-analysis-card strong { color: #1f1a3a; font-size: 20px; font-variant-numeric: tabular-nums; }
+.section-analysis-card span { color: #6b6890; font-size: 12px; }
+.section-analysis-table .num { text-align: right; font-variant-numeric: tabular-nums; }
+.section-analysis-total th, .section-analysis-total td { font-weight: 800; }
+
+.money-overview-cards { grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
+.money-log-heading h3 { margin: 6px 0 0; font-size: 16px; }
+.money-log-heading p { margin: 2px 0 0; color: #6b6890; font-size: 12.5px; }
+.money-log-group { display: grid; gap: 6px; margin-top: 10px; }
+.money-log-group-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; padding: 8px 12px; border-radius: 10px; background: #f1eefb; color: #2a2163; font-size: 13px; }
+.money-log-table .num { text-align: right; font-variant-numeric: tabular-nums; }
+.money-toggle-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 4px; }
+.money-amount-list { display: grid; gap: 10px; margin-top: 10px; }
+.money-amount-controls { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.money-row-link { cursor: pointer; }
+.logs-pager { display: flex; align-items: center; gap: 12px; margin-top: 12px; font-size: 13px; }

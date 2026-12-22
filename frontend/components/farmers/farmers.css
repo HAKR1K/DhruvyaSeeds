@@ -1,0 +1,792 @@
+/* Farmers Workspace */
+.farmers-page .message {
+  margin: 0 0 14px;
+}
+
+.farmers-stack {
+  display: grid;
+  gap: 14px;
+}
+
+.farmer-form-card {
+  padding: 14px;
+}
+
+.farmer-form-card h2 {
+  margin-bottom: 10px;
+  font-size: 17px;
+}
+
+.farmer-form-card form {
+  gap: 8px;
+}
+
+.farmer-form-card label {
+  gap: 3px;
+  font-size: 12px;
+  line-height: 1.3;
+}
+
+.farmer-form-card input {
+  min-height: 34px;
+  padding: 6px 9px;
+  border-radius: 8px;
+  font-size: 12.5px;
+}
+
+.farmer-form-card .btn {
+  min-height: 37px;
+  margin-top: 2px;
+  font-size: 12.5px;
+}
+
+.commit-review-card {
+  padding: 14px;
+}
+
+.commit-review-card .directory-header {
+  margin-bottom: 10px;
+}
+
+.commit-review-card .directory-header h2 {
+  font-size: 16px;
+}
+
+.commit-review-card .directory-empty {
+  margin: 0;
+  padding: 11px 12px;
+  font-size: 12px;
+}
+
+.directory-subtitle {
+  margin: 4px 0 0;
+}
+
+.directory-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.farmers-directory-groups {
+  display: grid;
+  gap: 14px;
+}
+
+.farmers-directory-group {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid #dfdfe9;
+  border-radius: 11px;
+  background: #fff;
+  box-shadow: 0 4px 13px rgba(37, 34, 58, 0.035);
+}
+
+.farmers-directory-group-heading {
+  min-height: 39px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 13px;
+  border-bottom: 1px solid #e3e3ec;
+  background: #ebebf5;
+}
+
+.farmers-directory-group-title {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.farmers-directory-group-title h3 {
+  margin: 0;
+  overflow: hidden;
+  color: #36305b;
+  font-size: 12px;
+  font-weight: 750;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.farmers-group-employee-id {
+  flex: none;
+  padding: 3px 7px;
+  border: 1px solid #e8dfc7;
+  border-radius: 999px;
+  background: #faf5e8;
+  color: #806b3c;
+  font-size: 9px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.farmers-village-marker {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #5b558c;
+  box-shadow: 0 0 0 3px rgba(91, 85, 140, 0.12);
+}
+
+.farmers-village-count {
+  flex: none;
+  padding: 4px 8px;
+  border: 1px solid #dedeea;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.72);
+  color: #737182;
+  font-size: 10px;
+}
+
+.farmers-directory-table-scroll {
+  border: 0;
+  border-radius: 0;
+  background: #fff;
+  box-shadow: none;
+}
+
+.farmers-village-table {
+  width: 100%;
+  min-width: 940px;
+  table-layout: fixed;
+}
+
+.farmers-village-table th,
+.farmers-village-table td {
+  padding: 9px 11px;
+  vertical-align: middle;
+}
+
+.farmers-village-table th:nth-child(1),
+.farmers-village-table td:nth-child(1) {
+  width: 13%;
+}
+
+.farmers-village-table th:nth-child(2),
+.farmers-village-table td:nth-child(2) {
+  width: 15%;
+}
+
+.farmers-village-table th:nth-child(3),
+.farmers-village-table td:nth-child(3) {
+  width: 14%;
+}
+
+.farmers-village-table th:nth-child(4),
+.farmers-village-table td:nth-child(4) {
+  width: 15%;
+}
+
+.farmers-village-table th:nth-child(5),
+.farmers-village-table td:nth-child(5) {
+  width: 15%;
+}
+
+.farmers-village-table th:nth-child(6),
+.farmers-village-table td:nth-child(6) {
+  width: 13%;
+}
+
+.farmers-village-table th:nth-child(7),
+.farmers-village-table td:nth-child(7) {
+  width: 15%;
+}
+
+.farmers-village-table th {
+  background: #f7f7fa;
+  color: #737181;
+  font-size: 9px;
+}
+
+.farmers-village-table td {
+  overflow: hidden;
+  color: #373546;
+  font-size: 11px;
+  text-overflow: ellipsis;
+}
+
+.farmers-village-table tbody tr {
+  transition: background-color 140ms ease;
+}
+
+.farmers-village-table tbody tr:hover {
+  background: #f1f1f8;
+}
+
+.directory-select {
+  width: auto;
+  min-width: 170px;
+  min-height: 38px;
+  padding: 7px 12px;
+  font-size: 13.5px;
+}
+
+.directory-group-select {
+  min-width: 190px;
+}
+
+.table-scroll {
+  overflow-x: auto;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+}
+
+.farmers-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+  text-align: left;
+}
+
+.farmers-table th,
+.farmers-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border-subtle);
+  vertical-align: middle;
+}
+
+.farmers-table th {
+  background: var(--bg-subtle);
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.farmers-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.farmers-table tbody tr:hover {
+  background: #fafafc;
+}
+
+.mono-cell {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.table-subtext {
+  display: block;
+  margin-top: 3px;
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.commit-groups {
+  display: grid;
+  gap: 10px;
+}
+
+.commit-group-card {
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  overflow: hidden;
+}
+
+.commit-group-header {
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--border-subtle);
+  background: #fafafc;
+}
+
+.commit-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.commit-item {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.commit-item:last-child {
+  border-bottom: 0;
+}
+
+.commit-details {
+  flex: 1;
+  min-width: 0;
+}
+
+.commit-title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 7px;
+}
+
+.commit-title-row strong {
+  font-size: 13.5px;
+  color: var(--text-primary);
+}
+
+.commit-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px 9px;
+  margin: 0;
+}
+
+.commit-meta-grid div {
+  display: grid;
+  gap: 2px;
+}
+
+.commit-meta-grid dt {
+  font-size: 10px;
+  color: var(--text-muted);
+}
+
+.commit-meta-grid dd {
+  margin: 0;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.commit-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+  flex: none;
+  min-width: 132px;
+}
+
+.commit-reject-btn {
+  width: 100%;
+}
+
+.reject-box {
+  display: grid;
+  gap: 8px;
+  width: 210px;
+}
+
+.reject-box input {
+  min-height: 36px;
+  padding: 6px 10px;
+  font-size: 13px;
+}
+
+.reject-box-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.commit-status {
+  flex: none;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.status-pending {
+  border: 1px solid #e7d9b0;
+  background: #fdf8e8;
+  color: #7c5c0c;
+}
+
+.status-approved {
+  border: 1px solid var(--success-border);
+  background: var(--success-bg);
+  color: var(--success-text);
+}
+
+.status-rejected {
+  border: 1px solid var(--error-border);
+  background: var(--error-bg);
+  color: var(--error-text);
+}
+
+.commit-note {
+  display: block;
+  margin-top: 4px;
+  font-size: 12.5px;
+  color: var(--error-text);
+}
+
+.app-main .farmers-directory-panel table.farmers-village-table thead th {
+  border-bottom: 0;
+  background: #2a2163;
+  color: #fff;
+  font-size: 11.5px;
+  font-weight: 800;
+}
+
+.farmers-village-table .farmer-name-cell {
+  text-transform: uppercase;
+}
+
+/* Village list beside the heading */
+.village-tabs {
+  display: flex;
+  flex: 1 1 100%;
+  order: 3;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 2px 2px 6px;
+}
+
+.village-tabs button {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border: 1px solid #e3defa;
+  border-radius: 999px;
+  background: #fff;
+  color: #4a4470;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 220ms cubic-bezier(0.2, 1.5, 0.4, 1), background 220ms, color 220ms, box-shadow 220ms;
+}
+
+.village-tabs button span { padding: 0 7px; border-radius: 999px; background: #f1eefd; color: #5b45e0; font-size: 11px; }
+.village-tabs button:hover { transform: translateY(-2px); box-shadow: 0 8px 16px rgba(48, 34, 120, 0.12); }
+.village-tabs button.active { border-color: transparent; background: #5b45e0; color: #fff; box-shadow: 0 8px 18px rgba(91, 69, 224, 0.3); }
+.village-tabs button.active span { background: rgba(255, 255, 255, 0.22); color: #fff; }
+
+.farmers-directory-group { animation: village-in 480ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
+.farmers-directory-group:nth-child(2) { animation-delay: 90ms; }
+.farmers-directory-group:nth-child(3) { animation-delay: 180ms; }
+.farmers-directory-group:nth-child(n + 4) { animation-delay: 260ms; }
+.farmers-directory-group tbody tr { animation: village-row 420ms ease backwards; }
+.farmers-directory-group tbody tr:nth-child(2) { animation-delay: 60ms; }
+.farmers-directory-group tbody tr:nth-child(3) { animation-delay: 120ms; }
+.farmers-directory-group tbody tr:nth-child(n + 4) { animation-delay: 180ms; }
+
+@keyframes village-in { from { opacity: 0; transform: translateY(18px) scale(0.98); } }
+@keyframes village-row { from { opacity: 0; transform: translateX(-24px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .village-tabs button, .farmers-directory-group, .farmers-directory-group tbody tr { animation: none; transition: none; }
+}
+
+.village-tabs { flex: 1 1 0; order: 0; min-width: 240px; padding: 6px 4px 14px; margin-bottom: -8px; }
+.app-main .farmers-directory-panel .directory-controls { flex-basis: 100%; }
+.village-tabs button.active { box-shadow: 0 3px 8px rgba(91, 69, 224, 0.28); }
+
+/* Show everything in the farmers database in capitals (display only). */
+.farmers-directory-panel .farmers-directory-groups,
+.farmers-directory-panel .village-tabs button {
+  text-transform: uppercase;
+}
+
+/* Button that opens the commits page */
+.app-main .page-meta .commits-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 20px;
+  border-radius: 999px;
+  background: #ffb627;
+  color: #22123a;
+  font-size: 14px;
+  font-weight: 800;
+  text-decoration: none;
+  box-shadow: 0 10px 22px rgba(255, 138, 92, 0.35);
+  transition: transform 220ms cubic-bezier(0.2, 1.5, 0.4, 1);
+}
+.app-main .page-meta .commits-button:hover { transform: translateY(-3px) scale(1.04); }
+.app-main .page-meta .commits-button strong { min-width: 24px; padding: 0 7px; border-radius: 999px; background: #22123a; color: #fff; font-size: 12px; text-align: center; }
+.app-main .commits-page .farmers-stack { grid-template-columns: minmax(0, 1fr); }
+.commits-page .commit-review-card { grid-column: 1; }
+.app-main .commits-page .farmers-stack .commit-review-card { grid-column: 1; }
+.app-main .farmers-page .page-meta { align-items: center; }
+.app-main .farmers-page .page-meta .meta-pill { display: inline-flex; align-items: center; gap: 4px; }
+
+/* Fit the screen: many villages wrap onto new rows, and the table never widens the page. */
+.app-main .farmers-directory-panel .directory-header { align-items: flex-start; }
+.farmers-directory-panel .village-tabs { flex-wrap: wrap; overflow: visible; margin-bottom: 0; }
+.farmers-directory-panel,
+.farmers-directory-panel .farmers-directory-groups { min-width: 0; }
+.farmers-directory-panel .farmers-directory-groups { grid-template-columns: minmax(0, 1fr); }
+.app-main .farmers-directory-panel table.farmers-village-table { width: 100%; min-width: 0; }
+.app-main .farmers-directory-panel table.farmers-village-table :is(th, td) {
+  min-width: 0;
+  padding-inline: 8px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 720px) {
+  .app-main .farmers-directory-panel table.farmers-village-table { min-width: 700px; }
+}
+
+.app-main .farmers-directory-panel table.farmers-village-table th:nth-child(1) { width: 11%; }
+.app-main .farmers-directory-panel table.farmers-village-table th:nth-child(2) { width: 20%; }
+.app-main .farmers-directory-panel table.farmers-village-table th:nth-child(3) { width: 15%; }
+.app-main .farmers-directory-panel table.farmers-village-table th:nth-child(4) { width: 13%; }
+.app-main .farmers-directory-panel table.farmers-village-table th:nth-child(5) { width: 16%; }
+.app-main .farmers-directory-panel table.farmers-village-table th:nth-child(6) { width: 11%; }
+.app-main .farmers-directory-panel table.farmers-village-table th:nth-child(7) { width: 14%; }
+
+/* Centre table values */
+.app-main .farmers-directory-panel table.farmers-village-table :is(th, td) { text-align: center; }
+
+/* Add farmer button and pop-up */
+.farmer-add-button {
+  margin-left: auto;
+  padding: 10px 18px;
+  border: 0;
+  border-radius: 999px;
+  background: #5b45e0;
+  color: #fff;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 6px 14px rgba(91, 69, 224, 0.28);
+  transition: transform 180ms, box-shadow 180ms;
+}
+.farmer-add-button:hover { transform: translateY(-2px); box-shadow: 0 10px 18px rgba(91, 69, 224, 0.35); }
+.farmer-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgba(23, 19, 56, 0.55);
+  backdrop-filter: blur(6px);
+}
+.farmer-modal {
+  position: relative;
+  width: min(100%, 480px);
+  max-height: calc(100vh - 32px);
+  overflow-y: auto;
+  padding: 8px;
+  border-radius: 26px;
+  background: #fff;
+  box-shadow: 0 30px 70px rgba(12, 8, 40, 0.4);
+  animation: records-pop 320ms cubic-bezier(0.2, 1.3, 0.3, 1) both;
+}
+.farmer-modal .farmer-form-card { border: 0; box-shadow: none; animation: none; }
+.farmer-modal-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 1;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 50%;
+  background: #f1eefd;
+  color: #2a2163;
+  font-size: 22px;
+  cursor: pointer;
+}
+@keyframes records-pop { from { opacity: 0; transform: translateY(30px) scale(0.95); } }
+
+/* Add farmer sits in the header next to the farmer count; the list uses the full width */
+.app-main .page-meta .farmer-add-button { margin-left: 0; }
+.app-main .farmers-stack.is-single { grid-template-columns: minmax(0, 1fr); }
+
+/* Records column: opens the farmer's one-page overview */
+.app-main .farmers-directory-panel table.farmers-village-table th:nth-child(8) { width: 12%; }
+.app-main .farmers-directory-panel table.farmers-village-table td:nth-child(8) { text-align: center; }
+
+/* Seeds planted: repeatable company / variety / acres rows on the farmer form */
+.farmer-existing-note {
+  margin: 0.25rem 0 0.75rem;
+  padding: 0.6rem 0.75rem;
+  border-radius: 10px;
+  background: #eef6f0;
+  color: #1f4d2c;
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+.seed-fieldset {
+  margin: 0.75rem 0;
+  padding: 0.75rem;
+  border: 1px solid #d9e2dc;
+  border-radius: 12px;
+}
+
+.seed-fieldset legend {
+  padding: 0 0.4rem;
+  font-weight: 600;
+}
+
+.seed-row {
+  display: grid;
+  grid-template-columns: 1.4fr 1.4fr 0.8fr auto;
+  gap: 0.5rem;
+  align-items: end;
+  margin-bottom: 0.6rem;
+}
+
+.seed-row label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 0.85rem;
+}
+
+.seed-row select,
+.seed-row input {
+  width: 100%;
+  min-width: 0;
+}
+
+.seed-empty {
+  margin: 0.25rem 0 0.5rem;
+  color: #6b7a70;
+  font-size: 0.9rem;
+}
+
+.seed-add,
+.seed-remove {
+  white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+  .seed-row {
+    grid-template-columns: 1fr 1fr;
+  }
+  .seed-row label:nth-child(3) {
+    grid-column: 1 / 2;
+  }
+  .seed-remove {
+    grid-column: 2 / 3;
+  }
+}
+
+.farmer-company-list {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+/* Nine columns: widths add up to 100%, and header titles stay on one line. */
+.app-main .farmers-directory-panel table.farmers-village-table th:nth-child(1) { width: 11%; }
+.app-main .farmers-directory-panel table.farmers-village-table th:nth-child(2) { width: 14%; }
+.app-main .farmers-directory-panel table.farmers-village-table th:nth-child(3) { width: 10%; }
+.app-main .farmers-directory-panel table.farmers-village-table th:nth-child(4) { width: 11%; }
+.app-main .farmers-directory-panel table.farmers-village-table th:nth-child(5) { width: 13%; }
+.app-main .farmers-directory-panel table.farmers-village-table th:nth-child(6) { width: 10%; }
+.app-main .farmers-directory-panel table.farmers-village-table th:nth-child(7) { width: 9%; }
+.app-main .farmers-directory-panel table.farmers-village-table th:nth-child(8) { width: 12%; }
+.app-main .farmers-directory-panel table.farmers-village-table th:nth-child(9) { width: 10%; }
+.app-main .farmers-directory-panel table.farmers-village-table thead th {
+  padding-block: 8px;
+  white-space: nowrap;
+  line-height: 1.2;
+}
+
+/* Each village or company group reads like a page of the seed book: cream paper,
+   serif headings and soft table headers (matches the company and variety books). */
+.app-main .farmers-directory-group {
+  border: 1px solid #e8dfcc;
+  border-radius: 16px;
+  background: #fbf8f1;
+  box-shadow: inset 6px 0 0 #c9b98f, 0 10px 24px rgba(60, 40, 10, 0.07);
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+}
+
+.app-main .farmers-directory-group-heading {
+  background: transparent;
+  border-bottom: 1px solid #e8dfcc;
+}
+
+.app-main .farmers-directory-group-title h3 {
+  color: #1f1a14;
+  font-family: inherit;
+  font-size: 16px;
+  letter-spacing: -0.01em;
+}
+
+.app-main .farmers-village-marker {
+  background: #b8a374;
+  box-shadow: 0 0 0 3px rgba(184, 163, 116, 0.22);
+}
+
+.app-main .farmers-village-count {
+  color: #7a6f60;
+  background: #f3ecdc;
+  border-color: #e8dfcc;
+}
+
+.app-main .farmers-directory-panel table.farmers-village-table thead th {
+  background: #f1e9d6;
+  color: #6b5f4a;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.app-main .farmers-village-table th,
+.app-main .farmers-village-table td {
+  border-bottom: 1px solid #efe7d4;
+}
+
+.app-main .farmers-village-table td {
+  background: transparent;
+  color: #2a251c;
+}
+
+.app-main .farmers-village-table tbody tr:hover {
+  background: #f5efe1;
+}
+
+/* Aadhar column: kept in the table, hidden until "Show Aadhar" is on */
+.farmers-village-table.hide-aadhar th:nth-child(5),
+.farmers-village-table.hide-aadhar td:nth-child(5) {
+  display: none;
+}
+
+.directory-toggle {
+  min-height: 38px;
+  padding: 7px 14px;
+  border: 1px solid #d8d3ea;
+  border-radius: 999px;
+  background: #fff;
+  color: #3b2aa0;
+  font: 700 13px system-ui, -apple-system, "Segoe UI", sans-serif;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.directory-toggle.is-on {
+  background: #2a2163;
+  border-color: #2a2163;
+  color: #fff;
+}
+
+.directory-toggle:focus-visible {
+  outline: 2px solid #5a3fd0;
+  outline-offset: 2px;
+}
+
+/* Farmer ID column: kept in the table, hidden until "Show Farmer ID" is on */
+.farmers-village-table.hide-farmer-id th:nth-child(1),
+.farmers-village-table.hide-farmer-id td:nth-child(1) {
+  display: none;
+}

@@ -1,0 +1,139 @@
+/* Skeletons: grey placeholder shapes shown while data loads, so the page keeps its layout. */
+.skeleton {
+  position: relative;
+  overflow: hidden;
+  border-radius: 8px;
+  background: rgba(120, 130, 120, 0.16);
+}
+
+.skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: transparent;
+  animation: skeleton-shimmer 1.4s ease-in-out infinite;
+}
+
+@keyframes skeleton-shimmer {
+  to {
+    transform: translateX(100%);
+  }
+}
+
+.skeleton-line {
+  height: 0.9rem;
+  margin: 0.55rem 0;
+}
+
+.skeleton-title {
+  height: 1.6rem;
+  width: 45%;
+  margin-bottom: 1rem;
+}
+
+.skeleton-card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 1rem;
+}
+
+.skeleton-card {
+  aspect-ratio: 3 / 4;
+  border-radius: 14px;
+}
+
+.skeleton-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 0.5rem;
+}
+
+.skeleton-table td {
+  padding: 0.2rem 0.5rem;
+}
+
+.skeleton-table .skeleton {
+  height: 1rem;
+}
+
+/* Alerts: stacked in the corner, the same colours as the inline messages. */
+.toast-host {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  max-width: min(92vw, 380px);
+}
+
+.toast {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.8rem 0.9rem;
+  border-radius: 12px;
+  background: #fff;
+  color: #1d2a1f;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
+  border-left: 4px solid #6b7f6b;
+  animation: toast-in 0.25s ease-out;
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+
+.toast-success {
+  border-left-color: #2f7d4a;
+}
+
+.toast-error {
+  border-left-color: #b3372e;
+}
+
+.toast-text {
+  flex: 1;
+}
+
+.toast-close {
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-size: 1.2rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0 0.2rem;
+}
+
+.toast-close:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton::after,
+  .toast {
+    animation: none;
+  }
+}
+
+.skeleton-page {
+  display: grid;
+  gap: 0.75rem;
+  padding: 1rem 0;
+}
+
+.skeleton-stat {
+  display: inline-block;
+  width: 2.6rem;
+  height: 1.3rem;
+  vertical-align: middle;
+}

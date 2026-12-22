@@ -1,0 +1,42 @@
+.employee-farmers-page { display: grid; gap: 14px; }
+.employee-farmers-head {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 22px 26px;
+  border-radius: 24px;
+  background: #171338;
+  color: #fff;
+  box-shadow: 0 18px 40px rgba(48, 34, 120, 0.22);
+}
+.employee-farmers-avatar {
+  display: grid;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+  border-radius: 18px;
+  background: #ffb627;
+  font-size: 26px;
+  font-weight: 800;
+}
+.employee-farmers-head h1 { margin: 0; color: #fff; font-size: 26px; }
+.employee-farmers-head p { margin: 4px 0 0; color: #d6d1ff; font-size: 13px; font-weight: 700; }
+.employee-farmers-card { padding: 0; overflow: hidden; }
+.app-main table.employee-farmers-table { width: 100%; border-collapse: collapse; }
+.app-main table.employee-farmers-table th {
+  padding: 12px 14px;
+  background: #2a2163;
+  color: #fff;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-align: center;
+}
+.app-main table.employee-farmers-table td {
+  padding: 12px 14px;
+  border-bottom: 1px solid #eeecf8;
+  color: #322d52;
+  font-size: 13.5px;
+  text-align: center;
+}
+.app-main table.employee-farmers-table tbody tr:hover { background: #f6f4ff; }
+.app-main table.employee-farmers-table td.employee-farmers-name { color: #171338; font-weight: 800; }

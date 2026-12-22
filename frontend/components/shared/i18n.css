@@ -1,0 +1,36 @@
+/* Telugu uses its own script, so it gets a font that has the glyphs. */
+html.lang-te body,
+html.lang-te button,
+html.lang-te input,
+html.lang-te select,
+html.lang-te textarea {
+  font-family: "Noto Sans Telugu", "Segoe UI", system-ui, sans-serif;
+}
+
+.language-toggle {
+  flex: none;
+  padding: 0.4rem 0.8rem;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.language-toggle:hover {
+  background: rgba(127, 127, 127, 0.16);
+}
+
+.language-toggle:focus-visible {
+  outline: 2px solid #ffb85c;
+  outline-offset: 2px;
+}
+
+.app-nav-tools {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}

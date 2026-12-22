@@ -1,0 +1,182 @@
+/* Settlement summary: below the settlement book on the farmer page */
+.settlement-summary {
+  max-width: 1240px;
+  width: 100%;
+  margin: 18px auto 0;
+  padding: 22px 26px;
+  display: grid;
+  gap: 16px;
+}
+
+.settlement-summary-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px 24px;
+}
+
+.settlement-summary-head h2 {
+  margin: 4px 0 0;
+  font-size: 1.3rem;
+}
+
+.settlement-tabs { margin: 0; }
+
+.settlement-scope-note {
+  margin: 6px 0 0;
+  font-size: 12px;
+  color: #6b6890;
+}
+
+.settlement-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: 22px;
+  align-items: start;
+}
+
+.settlement-column { display: grid; gap: 12px; align-content: start; }
+
+.settlement-column h3 {
+  margin: 0;
+  font-size: 0.95rem;
+  color: #4b4a6b;
+}
+
+.settlement-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+
+.settlement-table th,
+.settlement-table td {
+  padding: 8px 10px;
+  border-bottom: 1px solid #ece8f5;
+  text-align: left;
+  vertical-align: middle;
+}
+
+.settlement-table thead th {
+  padding-top: 0;
+  color: #6b6890;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.settlement-table tbody th { color: #5b5878; font-weight: 600; }
+
+.settlement-table .num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  color: #1f1a3a;
+  white-space: nowrap;
+}
+
+.settlement-table .num.is-credit { color: #137a4a; }
+
+.settlement-company {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: #f1eefb;
+  color: #2a2163;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.settlement-table .settlement-subtotal th,
+.settlement-table .settlement-subtotal td {
+  color: #1f1a3a;
+  font-weight: 800;
+  border-bottom: 1px solid #c9c3e0;
+}
+
+.settlement-result {
+  display: grid;
+  gap: 6px;
+  align-content: center;
+  padding: 18px;
+  border-radius: 16px;
+  color: #fff;
+  background: #2a2163;
+}
+
+.settlement-result.is-credit {
+  background: #0f6b43;
+}
+
+.settlement-result small {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+
+.settlement-result strong {
+  font-size: 30px;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.settlement-result p {
+  margin: 0;
+  font-size: 12px;
+  opacity: 0.85;
+}
+
+@media (max-width: 900px) {
+  .settlement-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Global table styles centre cells; the statement reads left to right, amounts right-aligned */
+.app-main .settlement-summary .settlement-table :is(th, td) { text-align: left !important; }
+.app-main .settlement-summary .settlement-table :is(th, td).num { text-align: right !important; }
+
+/* Stat tiles above the two tables */
+.settlement-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.settlement-stat {
+  display: grid;
+  gap: 6px;
+  align-content: center;
+  padding: 16px 18px;
+  border: 1px solid #e6e1f5;
+  border-radius: 14px;
+  background: #faf9fd;
+}
+
+.settlement-stat small {
+  color: #6b6890;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.settlement-stat strong {
+  color: #1f1a3a;
+  font-size: 24px;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.settlement-stat strong.is-credit { color: #137a4a; }
+
+.settlement-stats .settlement-result { padding: 16px 18px; }
+.settlement-stats .settlement-result strong { font-size: 24px; }
+
+@media (max-width: 760px) {
+  .settlement-stats { grid-template-columns: 1fr; }
+}
