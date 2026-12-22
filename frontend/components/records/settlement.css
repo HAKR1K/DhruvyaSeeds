@@ -61,7 +61,7 @@
 .settlement-table thead th {
   padding-top: 0;
   color: #6b6890;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 800;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -111,7 +111,7 @@
 }
 
 .settlement-result small {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 800;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -159,7 +159,7 @@
 
 .settlement-stat small {
   color: #6b6890;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 800;
   letter-spacing: 0.1em;
   text-transform: uppercase;

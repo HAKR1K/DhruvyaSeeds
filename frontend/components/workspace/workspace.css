@@ -119,7 +119,7 @@
 
 .directory-search {
   width: min(100%, 240px);
-  min-height: 38px;
+  min-height: 44px;
   padding: 8px 12px;
   font-size: 13.5px;
 }

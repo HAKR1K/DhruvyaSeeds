@@ -83,7 +83,7 @@
 
   .profile-trigger {
     width: 38px;
-    min-height: 38px;
+    min-height: 44px;
     justify-content: center;
     padding: 2px;
   }
@@ -141,7 +141,7 @@
   }
 
   .variety-stat-copy > span {
-    font-size: 10px;
+    font-size: 12px;
   }
 
   .variety-form-card,
@@ -194,7 +194,7 @@
 
   .variety-count {
     padding: 4px 7px;
-    font-size: 9.5px;
+    font-size: 12px;
   }
 
   .varieties-table th,

@@ -33,7 +33,7 @@
 .farmer-company-overview-head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 14px 28px; }
 .farmer-company-overview h2 { margin: 2px 0 0; font-size: 22px; }
 .farmer-company-totals { display: grid; grid-template-columns: repeat(4, auto); gap: 8px 26px; margin: 0; }
-.farmer-company-totals dt { color: #6b6588; font-size: 11px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
+.farmer-company-totals dt { color: #6b6588; font-size: 12px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
 .farmer-company-totals dd { margin: 2px 0 0; color: #171338; font-size: 17px; font-weight: 800; }
 .farmer-company-overview .catalogue-muted { margin: 6px 0 0; font-size: 13px; }
 .farmer-company-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
@@ -49,5 +49,5 @@
 .farmer-company-overview h2 { margin: 0 0 8px; font-size: 22px; overflow-wrap: anywhere; }
 .farmer-company-details { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; }
 .farmer-company-details div { flex: 1 1 120px; padding: 6px 14px; border-radius: 10px; background: #f1eefb; }
-.farmer-company-details dt { color: #6b6588; font-size: 10px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+.farmer-company-details dt { color: #6b6588; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
 .farmer-company-details dd { margin: 1px 0 0; color: #171338; font-size: 14px; font-weight: 800; }

@@ -123,7 +123,7 @@
 }
 
 /* ---------- Tables ---------- */
-.app-main table.farmers-table th { padding: 11px 10px; font-size: 10.5px; }
+.app-main table.farmers-table th { padding: 11px 10px; font-size: 12px; }
 .app-main table.farmers-table td { padding: 11px 10px; font-size: 13px; }
 .app-main table.farmers-table tbody tr { transition: background 200ms, box-shadow 200ms; }
 .app-main table.farmers-table tbody tr:hover { background: #f4f1ff; box-shadow: inset 4px 0 var(--violet); }

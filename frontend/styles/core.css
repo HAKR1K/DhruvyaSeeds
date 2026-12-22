@@ -16,7 +16,7 @@
 
   --text-primary: #1e1a31;
   --text-secondary: #555168;
-  --text-muted: #7a7887;
+  --text-muted: #67657a;
 
   --border-subtle: #e3e3eb;
   --border-default: #d5d4df;
@@ -170,7 +170,7 @@ a:hover {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  min-height: 42px;
+  min-height: 44px;
   padding: 0 16px;
   border: 1px solid transparent;
   border-radius: var(--radius-md);
@@ -202,7 +202,7 @@ a:hover {
 }
 
 .btn-sm {
-  min-height: 35px;
+  min-height: 44px;
   padding: 0 12px;
   border-radius: var(--radius-sm);
 }
@@ -235,7 +235,7 @@ a:hover {
 
 .btn-danger-outline {
   width: 100%;
-  min-height: 40px;
+  min-height: 44px;
   border-color: var(--border-subtle);
   background: var(--bg-surface);
   color: var(--error-text);
@@ -268,7 +268,7 @@ label {
 input,
 select {
   width: 100%;
-  min-height: 40px;
+  min-height: 44px;
   padding: 9px 11px;
   border: 1px solid var(--border-default);
   border-radius: var(--radius-sm);

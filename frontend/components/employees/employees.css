@@ -281,7 +281,7 @@
   align-items: center;
   gap: 8px;
   color: #605d81;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 800;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -331,7 +331,7 @@
 .employees-modal-heading p {
   margin: 7px 0 0;
   color: var(--employees-muted);
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.55;
 }
 
@@ -368,14 +368,14 @@
   border-radius: 12px;
   background: #fff9eb;
   color: #78613a;
-  font-size: 10px;
+  font-size: 12px;
   line-height: 1.5;
 }
 
 .employees-organizer-note strong {
   color: #895d1d;
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .employees-modal form {
@@ -384,7 +384,7 @@
 
 .employees-modal label {
   gap: 6px;
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .employees-modal input {
@@ -404,7 +404,7 @@
 .employees-password-note {
   margin: -4px 0 0;
   color: #7c7a88;
-  font-size: 10px;
+  font-size: 12px;
   line-height: 1.55;
 }
 
@@ -416,8 +416,8 @@
 }
 
 .employees-modal-actions .btn {
-  min-height: 41px;
-  font-size: 11px;
+  min-height: 44px;
+  font-size: 12px;
 }
 
 .employees-modal-actions .btn-primary {
@@ -431,7 +431,7 @@
 
 .employees-modal .message {
   margin-top: 0;
-  font-size: 11px;
+  font-size: 12px;
 }
 
 @keyframes employees-modal-in {

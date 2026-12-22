@@ -68,7 +68,7 @@
 }
 
 .company-employee-form select {
-  min-height: 40px;
+  min-height: 44px;
   min-width: 180px;
   padding: 0 10px;
   border-radius: 10px;
@@ -79,7 +79,7 @@
 }
 
 .company-employee-save {
-  min-height: 40px;
+  min-height: 44px;
   padding: 0 16px;
   border: 0;
   border-radius: 999px;
@@ -240,7 +240,7 @@
 }
 
 .company-farmers-controls select {
-  min-height: 38px;
+  min-height: 44px;
   min-width: 170px;
   padding: 0 10px;
   border-radius: 10px;
@@ -272,7 +272,7 @@
   border-radius: 999px;
   background: #fff;
   color: var(--muted, #7a6f60);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
 }
 
