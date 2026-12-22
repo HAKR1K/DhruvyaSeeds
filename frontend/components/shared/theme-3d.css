@@ -1,0 +1,116 @@
+/* Site-wide 3D layer and table design. Loaded last.
+   Motion uses transform and opacity only, and every animation turns off for reduced motion.
+   Tables and forms stay flat (no tilt); only their colour, rhythm and header are refined. */
+
+:root {
+  --depth-soft: 0 1px 0 rgba(255, 255, 255, 0.7) inset, 0 10px 22px -14px rgba(39, 34, 74, 0.4);
+  --depth-lift: 0 1px 0 rgba(255, 255, 255, 0.7) inset, 0 24px 40px -18px rgba(39, 34, 74, 0.45);
+  --ease-out-3d: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* 1. Page transitions: each screen rises in with a slight tilt when it opens. */
+@keyframes page-enter-3d {
+  from { opacity: 0; transform: perspective(1200px) translateY(14px) rotateX(5deg); }
+  to { opacity: 1; transform: perspective(1200px) translateY(0) rotateX(0); }
+}
+
+.app-main > * {
+  animation: page-enter-3d 460ms var(--ease-out-3d) backwards;
+  transform-origin: 50% 0;
+}
+
+/* 2. Dashboard depth: tiles lift toward the viewer on hover. */
+.workspace-record-grid,
+.catalog-shelf,
+.dash-stats {
+  perspective: 1200px;
+}
+
+.dash-stats > * {
+  transition: transform 220ms var(--ease-out-3d), box-shadow 220ms var(--ease-out-3d);
+}
+
+.dash-stats > *:hover,
+.dash-stats > *:focus-visible {
+  transform: translateY(-4px) rotateX(4deg);
+  box-shadow: var(--depth-lift);
+}
+
+.dash-villages {
+  box-shadow: var(--depth-soft);
+}
+
+/* 3. Buttons: a small lift on hover and a press-in on click. */
+.btn,
+.lp-btn {
+  transition: transform 180ms var(--ease-out-3d), box-shadow 180ms var(--ease-out-3d), background-color 180ms;
+}
+
+.btn:not(:disabled):hover,
+.lp-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 20px -12px rgba(39, 34, 74, 0.55);
+}
+
+.btn:not(:disabled):active,
+.lp-btn:active {
+  transform: translateY(1px) scale(0.99);
+  box-shadow: 0 2px 4px -2px rgba(39, 34, 74, 0.4);
+}
+
+/* 4. Tables: a clear header band, readable numbers, and a row highlight. Flat, no tilt. */
+@media (min-width: 621px) {
+  .app-main .table-scroll,
+  .app-main .table-wrap,
+  .app-main .catalogue-table-wrap,
+  .app-main .records-table-scroll {
+    border: 1px solid var(--border-subtle, #e3e3eb);
+    border-radius: 14px;
+    background: var(--bg-surface, #fff);
+    overflow: auto;
+  }
+
+  .app-main table thead th {
+    position: sticky;
+    top: 0;
+    padding: 12px 14px;
+    background: #f1f0f8;
+    border-bottom: 1px solid #d5d4df;
+    color: #3d3a57;
+    font-size: 12px;
+    font-weight: 750;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    text-align: left;
+    white-space: nowrap;
+  }
+
+  .app-main table tbody tr {
+    transition: background-color 160ms;
+  }
+
+  .app-main table tbody tr:nth-child(even) {
+    background: #fbfafe;
+  }
+
+  .app-main table tbody tr:hover {
+    background: #efedfb;
+  }
+
+  .app-main table td {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* 5. Reduced motion: no transitions, no tilt, no page animation. */
+@media (prefers-reduced-motion: reduce) {
+  .app-main > *,
+  .dash-stats > *,
+  .btn,
+  .lp-btn,
+  .app-main table tbody tr {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+}

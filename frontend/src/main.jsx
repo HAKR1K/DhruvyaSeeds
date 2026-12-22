@@ -9,6 +9,7 @@ import "../components/shared/i18n.css";
 import "../components/shared/feedback.css";
 import "./styles.css";
 import "../styles/modern.css";
+import "../components/shared/theme-3d.css";
 
 startResponsiveTables();
 
