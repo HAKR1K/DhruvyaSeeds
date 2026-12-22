@@ -87,6 +87,13 @@ export function HomePage({ onNavigate }) {
               )}
             </div>
           </div>
+          <div className="lp-3d" aria-hidden="true">
+            <span className="lp-seed lp-seed-1" />
+            <span className="lp-seed lp-seed-2" />
+            <span className="lp-seed lp-seed-3" />
+            <span className="lp-seed lp-seed-4" />
+            <span className="lp-seed lp-seed-5" />
+          </div>
         </section>
 
         <section className="lp-section" aria-labelledby="lp-features">

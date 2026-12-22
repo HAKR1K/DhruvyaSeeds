@@ -306,10 +306,15 @@
   transition: transform 240ms ease;
 }
 
+.workspace-record-card {
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.7) inset, 0 10px 20px -14px rgba(39, 34, 74, 0.35);
+  transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
+}
+
 .workspace-record-card:hover {
-  transform: translateY(-4px);
+  transform: perspective(900px) translateY(-4px) rotateX(3deg);
   border-color: var(--record-color, #4b4185);
-  box-shadow: 0 15px 28px rgba(39, 34, 74, 0.12);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.7) inset, 0 22px 34px -16px rgba(39, 34, 74, 0.4);
   text-decoration: none;
 }
 
@@ -641,4 +646,8 @@
   border: 1px solid var(--border-subtle);
   background: var(--bg-muted);
   color: var(--text-primary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .workspace-record-card, .workspace-record-card:hover { transform: none; transition: none; }
 }

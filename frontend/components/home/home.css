@@ -1,4 +1,4 @@
-/* Landing page: flat colours, no gradients, no motion. */
+/* Landing page: flat sections; the hero has a layered 3D seed cluster (CSS only). */
 .lp {
   --ink: #171338;
   --gold: #ffb627;
@@ -56,10 +56,51 @@
   color: #fff;
 }
 
-.lp-copy { display: grid; justify-items: start; gap: 22px; max-width: 760px; }
+.lp-hero { position: relative; overflow: hidden; }
+.lp-copy { position: relative; z-index: 1; display: grid; justify-items: start; gap: 22px; max-width: 760px; }
 .lp-hero h1 { font-size: clamp(36px, 5vw, 60px); line-height: 1.08; letter-spacing: -0.03em; }
 .lp-copy p { max-width: 56ch; color: #d6d2ea; font-size: 18px; line-height: 1.6; }
 .lp-actions { display: flex; flex-wrap: wrap; gap: 14px; }
+
+/* 3D seed cluster: layered grains with depth, drifting slowly. Transform only. */
+.lp-3d {
+  position: absolute;
+  top: 50%;
+  right: max(24px, calc((100% - 1200px) / 2 + 24px));
+  width: 360px;
+  height: 340px;
+  transform: translateY(-50%);
+  perspective: 900px;
+  pointer-events: none;
+}
+.lp-seed {
+  position: absolute;
+  display: block;
+  width: 120px;
+  height: 168px;
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  background: radial-gradient(ellipse at 35% 28%, #ffe7a3 0%, #ffb627 45%, #c77f0a 100%);
+  box-shadow:
+    inset -10px -14px 22px rgba(90, 48, 0, 0.45),
+    inset 8px 10px 14px rgba(255, 255, 255, 0.35),
+    0 26px 30px -10px rgba(0, 0, 0, 0.55);
+  transform: rotateX(18deg) rotateY(-24deg) rotateZ(-14deg);
+  animation: lp-seed-drift 9s ease-in-out infinite;
+}
+.lp-seed-1 { top: 10px; left: 40px; z-index: 4; }
+.lp-seed-2 { top: 70px; left: 150px; z-index: 5; width: 104px; height: 146px; background: radial-gradient(ellipse at 35% 28%, #f6f2ff 0%, #bdb5e6 50%, #5d4fa0 100%); box-shadow: inset -10px -14px 22px rgba(20, 10, 60, 0.5), inset 8px 10px 14px rgba(255, 255, 255, 0.3), 0 26px 30px -10px rgba(0, 0, 0, 0.55); animation-delay: -2s; }
+.lp-seed-3 { top: 180px; left: 20px; z-index: 3; width: 96px; height: 134px; animation-delay: -4s; }
+.lp-seed-4 { top: 170px; left: 170px; z-index: 2; width: 88px; height: 124px; background: radial-gradient(ellipse at 35% 28%, #e6fbe9 0%, #7fcf8e 50%, #2c7a3f 100%); box-shadow: inset -8px -12px 18px rgba(0, 40, 10, 0.45), inset 6px 8px 12px rgba(255, 255, 255, 0.3), 0 22px 26px -10px rgba(0, 0, 0, 0.5); animation-delay: -6s; }
+.lp-seed-5 { top: 0; left: 250px; z-index: 1; width: 70px; height: 100px; opacity: 0.85; animation-delay: -1s; }
+
+@keyframes lp-seed-drift {
+  0%, 100% { transform: rotateX(18deg) rotateY(-24deg) rotateZ(-14deg) translateY(0); }
+  50% { transform: rotateX(14deg) rotateY(-16deg) rotateZ(-8deg) translateY(-10px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lp-seed { animation: none; }
+}
 
 .lp-section { width: min(100% - 32px, 1200px); margin: 0 auto; padding: 84px 0 0; }
 .lp-section > h2, .lp-cta h2 { margin-bottom: 32px; font-size: clamp(26px, 3vw, 38px); letter-spacing: -0.02em; }
@@ -107,6 +148,7 @@
 .lp-footer a { color: var(--ink); font-weight: 700; }
 
 @media (max-width: 900px) {
+  .lp-3d { display: none; }
   .lp-features { grid-template-columns: 1fr 1fr; }
   .lp-features article:last-child { grid-column: span 2; }
   .lp-steps { grid-template-columns: 1fr; }
