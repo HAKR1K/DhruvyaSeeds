@@ -217,7 +217,7 @@
 
 @media (max-width: 1100px) {
   .app-nav { flex-wrap: wrap; border-radius: 24px; padding-inline: 14px; }
-  .app-nav .app-links { order: 3; flex-basis: 100%; justify-content: flex-start; }
+  .app-nav .app-links { order: 3; flex-basis: 100%; justify-content: flex-start; flex-wrap: wrap; overflow-x: visible; }
   .app-nav .profile-area { margin-left: auto; }
 }
 
