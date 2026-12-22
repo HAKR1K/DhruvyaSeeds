@@ -20,6 +20,21 @@ const DETAIL_LABELS = {
   organizer_name: "organizer",
   employee_id: "employee ID",
   worker_name: "employee",
+  companyKey: "company",
+  recordType: "record type",
+  recordedOn: "date",
+  varietyName: "variety",
+  workerName: "worker",
+  interestRate: "interest rate",
+  interestUntil: "interest until",
+  bagWeightKg: "bag weight (kg)",
+  ratePerUnit: "rate",
+  fertilizerId: "fertilizer",
+  hours: "hours",
+  minutes: "minutes",
+  quantity: "quantity",
+  amount: "amount",
+  details: "details",
 };
 import { Message } from "../shared/components.jsx";
 import "../records/records.css";

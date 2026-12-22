@@ -24,7 +24,7 @@ const RULES = [
   { method: "PATCH", pattern: /^\/api\/fertilizers\/[^/]+$/, area: "Fertilizer warehouse", action: "update", summary: () => "Fertilizer stock edited" },
   { method: "DELETE", pattern: /^\/api\/fertilizers\/[^/]+$/, area: "Fertilizer warehouse", action: "delete", summary: () => "Fertilizer stock deletion requested" },
   { method: "POST", pattern: /^\/api\/fertilizers\/[^/]+\/reject-delete$/, area: "Fertilizer warehouse", action: "reject", summary: () => "Fertilizer stock deletion rejected" },
-  { method: "POST", pattern: /^\/api\/records\/[^/]+\/transactions$/, area: "Records", action: "create", summary: (body) => `${RECORD_TYPE_LABELS[body.record_type] || "Record"} entry added` },
+  { method: "POST", pattern: /^\/api\/records\/[^/]+\/transactions$/, area: "Records", action: "create", summary: (body) => `${RECORD_TYPE_LABELS[body.recordType || body.record_type] || "Record"} entry added` },
   { method: "PATCH", pattern: /^\/api\/records\/[^/]+\/transactions\/[^/]+$/, area: "Records", action: "update", summary: () => "Record entry edited" },
   { method: "DELETE", pattern: /^\/api\/records\/[^/]+\/transactions\/[^/]+$/, area: "Records", action: "delete", summary: () => "Record entry deleted" },
   { method: "POST", pattern: /^\/api\/records\/[^/]+\/transactions\/[^/]+\/restore$/, area: "Records", action: "restore", summary: () => "Record entry restored" },
@@ -65,8 +65,8 @@ function activityLog(req, res, next) {
   if (!MUTATING.has(req.method)) return next();
   res.on("finish", () => {
     if (res.statusCode >= 400 || !req.auth?.organizerId) return;
-    const path = req.path.replace(/\/+$/, "") || "/";
-    const fullPath = `/api${path === "/" ? "" : path}`;
+    // req.path is relative to the router that handled the request, so match on the full URL.
+    const fullPath = (req.originalUrl || "").split("?")[0].replace(/\/+$/, "") || "/api";
     const { area, action, summary } = describe(req.method, fullPath, req.body);
     recordActivity({
       organizerId: req.auth.organizerId,

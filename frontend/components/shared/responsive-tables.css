@@ -2,8 +2,10 @@
 @media (max-width: 620px) {
   .app-main table {
     display: block;
-    width: 100%;
+    width: 100% !important;
     min-width: 0 !important;
+    max-width: 100% !important;
+    table-layout: auto !important;
     border: 0;
     background: transparent;
   }
@@ -23,6 +25,8 @@
 
   .app-main table tr {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    width: 100% !important;
     gap: 6px;
     padding: 12px 14px;
     border: 1px solid var(--border-subtle, #e3e3eb);
@@ -31,6 +35,9 @@
   }
 
   .app-main table td {
+    width: auto !important;
+    max-width: none !important;
+    white-space: normal;
     display: flex;
     justify-content: space-between;
     align-items: baseline;

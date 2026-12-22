@@ -547,7 +547,7 @@
 .app-main .farmers-directory-panel table.farmers-village-table th:nth-child(7) { width: 14%; }
 
 /* Centre table values */
-.app-main .farmers-directory-panel table.farmers-village-table :is(th, td) { text-align: center; }
+.app-main .farmers-directory-panel table.farmers-village-table :is(th, td) { text-align: left; }
 
 /* Add farmer button and pop-up */
 .farmer-add-button {

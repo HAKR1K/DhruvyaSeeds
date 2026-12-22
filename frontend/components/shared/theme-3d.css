@@ -114,3 +114,21 @@
     transform: none !important;
   }
 }
+
+/* The language switch sits on the dark nav, so it uses light text there. */
+.app-nav .language-toggle {
+  color: #f3f1ff;
+  border-color: rgba(243, 241, 255, 0.55);
+}
+
+.app-nav .language-toggle:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+/* Logs and farmer lists read as text, so their cells align left. */
+@media (min-width: 621px) {
+  .logs-page table th,
+  .logs-page table td {
+    text-align: left;
+  }
+}
