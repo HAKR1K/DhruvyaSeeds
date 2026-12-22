@@ -182,9 +182,6 @@ export function LoginPage({ onNavigate }) {
             <input
               name="identifier"
               autoComplete="username"
-              placeholder={
-                isEmployee ? t("Employee username") : t("Username or phone number")
-              }
               required
             />
           </label>

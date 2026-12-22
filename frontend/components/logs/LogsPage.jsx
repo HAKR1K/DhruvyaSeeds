@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { requestJson } from "../shared/api.js";
 import { useLanguage } from "../shared/i18n.jsx";
 import { Message } from "../shared/components.jsx";
@@ -10,6 +10,10 @@ export function LogsPage({ token, onSignOut }) {
   const [result, setResult] = useState(null);
   const [loading, setLoading] = useState(true);
   const [message, setMessage] = useState(null);
+  // The sign-out callback changes on every parent render; keep the latest one in a ref
+  // so a language change or other re-render does not reload the log.
+  const signOutRef = useRef(onSignOut);
+  signOutRef.current = onSignOut;
 
   useEffect(() => {
     let active = true;
@@ -24,7 +28,7 @@ export function LogsPage({ token, onSignOut }) {
       .catch((error) => {
         if (!active) return;
         if (error.status === 401) {
-          onSignOut();
+          signOutRef.current();
           return;
         }
         setMessage({ type: "error", text: error.message });
@@ -35,10 +39,10 @@ export function LogsPage({ token, onSignOut }) {
     return () => {
       active = false;
     };
-  }, [page, token, onSignOut]);
+  }, [page, token]);
 
   const enteredAt = (value) =>
-    new Date(value).toLocaleString(lang === "te" ? "te-IN" : undefined, { dateStyle: "medium", timeStyle: "short" });
+    new Date(value).toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" });
 
   const detailsText = (details) => {
     if (!details) return "";

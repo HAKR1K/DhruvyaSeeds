@@ -108,7 +108,7 @@ function CompanyEmployee({ companyKey, assigned, token, onSignOut, onChange }) {
           {assigned ? n(assigned.username) : t("No employee assigned yet")}
         </p>
       )}
-      {error && <p className="catalogue-message" role="alert">{error}</p>}
+      {error && <p className="catalogue-message" role="alert">{t(error)}</p>}
     </div>
   );
 }
@@ -152,7 +152,7 @@ export function CompanyBook({ companyKey, kind, token, onSignOut, onNavigate }) 
   const formatNumber = (value) =>
     value === null || value === undefined || value === ""
       ? "-"
-      : Number(value).toLocaleString(lang === "te" ? "te-IN" : undefined, { maximumFractionDigits: 2 });
+      : Number(value).toLocaleString("en-IN", { maximumFractionDigits: 2 });
 
   useEffect(() => {
     let active = true;
@@ -181,7 +181,7 @@ export function CompanyBook({ companyKey, kind, token, onSignOut, onNavigate }) 
         <span aria-hidden="true">←</span> {n(companyName)}
       </PageLink>
 
-      {error && <p className="catalogue-message" role="alert">{error}</p>}
+      {error && <p className="catalogue-message" role="alert">{t(error)}</p>}
       {!error && !data && <SkeletonTitle />}
       {!error && !data && <SkeletonTable rows={6} columns={4} label={t("Loading the company book…")} />}
 

@@ -20,6 +20,7 @@ export function EmployeeAccessModal({ employee, token, onClose, onSaved, onSignO
   const [loading, setLoading] = useState(true);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState(null);
+  const [loadFailed, setLoadFailed] = useState(false);
 
   async function authed(url, options = {}) {
     return requestJson(url, {
@@ -45,7 +46,10 @@ export function EmployeeAccessModal({ employee, token, onClose, onSaved, onSignO
         setInitialLevels(current);
       } catch (error) {
         if (error.status === 401) return onSignOut();
-        if (active) setMessage({ type: "error", text: error.message });
+        if (active) {
+          setLoadFailed(true);
+          setMessage({ type: "error", text: error.message });
+        }
       } finally {
         if (active) setLoading(false);
       }
@@ -93,14 +97,20 @@ export function EmployeeAccessModal({ employee, token, onClose, onSaved, onSignO
     setLevels((current) => ({ ...current, [companyKey]: value }));
   }
 
+  // A radio group: arrow keys move between the choices, as in a native radio group.
+  function handleSegmentKey(event, companyKey, current) {
+    const steps = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 };
+    const step = steps[event.key];
+    if (!step || busy) return;
+    event.preventDefault();
+    const index = LEVELS.findIndex((option) => option.value === current);
+    const nextIndex = (index + step + LEVELS.length) % LEVELS.length;
+    setLevel(companyKey, LEVELS[nextIndex].value);
+    event.currentTarget.querySelectorAll('[role="radio"]')[nextIndex]?.focus();
+  }
+
   return (
-    <div
-      className="employees-modal-backdrop"
-      role="presentation"
-      onMouseDown={(event) => {
-        if (event.target === event.currentTarget && !busy) onClose();
-      }}
-    >
+    <div className="employees-modal-backdrop" role="presentation">
       <section
         className="employees-modal access-modal"
         role="dialog"
@@ -133,12 +143,18 @@ export function EmployeeAccessModal({ employee, token, onClose, onSaved, onSignO
                       {t("{count} varieties", { count: company.variety_count })}
                     </span>
                   </div>
-                  <div className="access-segments" role="radiogroup" aria-label={n(company.company_name)}>
+                  <div
+                    className="access-segments"
+                    role="radiogroup"
+                    aria-label={n(company.company_name)}
+                    onKeyDown={(event) => handleSegmentKey(event, company.company_key, level)}
+                  >
                     {LEVELS.map((option) => (
                       <button
                         key={option.value}
                         type="button"
                         role="radio"
+                        tabIndex={level === option.value ? 0 : -1}
                         aria-checked={level === option.value}
                         className={`access-segment${level === option.value ? " active" : ""}`}
                         onClick={() => setLevel(company.company_key, option.value)}
@@ -152,6 +168,8 @@ export function EmployeeAccessModal({ employee, token, onClose, onSaved, onSignO
               );
             })}
           </ul>
+        ) : loadFailed ? (
+          <p className="records-cost-hint" role="alert">{t("Could not load the companies. Close this and try again.")}</p>
         ) : (
           <p className="access-empty">{t("Add a seed variety to a company first. Companies appear here once a variety exists.")}</p>
         )}

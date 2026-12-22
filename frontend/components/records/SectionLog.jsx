@@ -27,9 +27,9 @@ export function SectionLog({ sectionKey, token, onNavigate }) {
 
   const money = (value) => formatCurrency(value, lang);
   const formatNumber = (value) =>
-    Number(value || 0).toLocaleString(lang === "te" ? "te-IN" : undefined, { maximumFractionDigits: 2 });
+    Number(value || 0).toLocaleString("en-IN", { maximumFractionDigits: 2 });
   const enteredAt = (value) =>
-    new Date(value).toLocaleString(lang === "te" ? "te-IN" : undefined, { dateStyle: "medium", timeStyle: "short" });
+    new Date(value).toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" });
 
   const itemOf = (entry) => {
     if (entry.fertilizer_name) return `${entry.fertilizer_name}${entry.package_size ? ` ${entry.package_size}` : ""}`;
@@ -59,7 +59,7 @@ export function SectionLog({ sectionKey, token, onNavigate }) {
             <h3>{t("Logs")}</h3>
             <p>{t("Grouped by the date of each entry. Entered on is when the entry was saved.")}</p>
           </div>
-          {error && <p className="records-cost-hint">{error}</p>}
+          {error && <p className="records-cost-hint" role="alert">{error}</p>}
           {!error && !entries && <p className="records-cost-hint">{t("Loading...")}</p>}
           {entries && groups.length === 0 && <p className="records-cost-hint">{t("No entries yet.")}</p>}
           {groups.map((group) => (

@@ -1,11 +1,10 @@
 import React, { useEffect, useState } from "react";
-import { SkeletonLines, SkeletonCards, SkeletonTable, SkeletonTitle } from "../shared/Skeleton.jsx";
+import { SkeletonTable, SkeletonTitle } from "../shared/Skeleton.jsx";
 import { readCachedResponse, requestJson, writeCachedResponse } from "../shared/api.js";
-import { CatalogCover } from "../shared/CatalogCover.jsx";
 import { PageLink } from "../shared/components.jsx";
 import { companySlug, paletteVars } from "../shared/companyColors.js";
 import { useLanguage } from "../shared/i18n.jsx";
-import { CompanyBook, CompanyTabs } from "./CompanyBooks.jsx";
+import { CompanyBook } from "./CompanyBooks.jsx";
 import "./companies.css";
 import "../shared/book.css";
 
@@ -20,7 +19,7 @@ export function CompanyPage({ path, token, onSignOut, onNavigate }) {
   const key = decodeURIComponent(parts[2] || "");
   const varietyKey = parts[3] ? decodeURIComponent(parts[3]).toLowerCase() : null;
   const formatAcres = (value) =>
-    Number(value).toLocaleString(lang === "te" ? "te-IN" : undefined, { maximumFractionDigits: 2 });
+    Number(value).toLocaleString("en-IN", { maximumFractionDigits: 2 });
   const [varieties, setVarieties] = useState(
     () => readCachedResponse(VARIETIES_URL)?.varieties || null,
   );
@@ -64,37 +63,20 @@ export function CompanyPage({ path, token, onSignOut, onNavigate }) {
   }, [token]);
 
   const matches = (varieties || []).filter(
-    (item) => item.company_name.trim().toLowerCase() === key,
+    (item) => String(item.company_name ?? "").trim().toLowerCase() === key,
   );
-  const companyName = matches[0]?.company_name.trim() || key;
+  const companyName = String(matches[0]?.company_name ?? "").trim() || key;
   const names = matches
-    .map((item) => item.variety.trim())
+    .map((item) => String(item.variety ?? "").trim())
     .sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
 
   const companyRows = (plantings || [])
-    .filter((row) => row.company_name.trim().toLowerCase() === key)
+    .filter((row) => String(row.company_name ?? "").trim().toLowerCase() === key)
     .sort(
       (a, b) =>
         a.variety.localeCompare(b.variety, undefined, { numeric: true }) ||
         a.farmer_name.localeCompare(b.farmer_name),
     );
-  const totalAcres = companyRows.reduce((sum, row) => sum + Number(row.acres), 0);
-  const farmerCount = new Set(companyRows.map((row) => row.farmer_uuid)).size;
-  // Per-variety totals, shown on each variety's folder cover.
-  const varietyTotals = new Map();
-  for (const row of companyRows) {
-    const variety = row.variety.trim().toLowerCase();
-    const entry = varietyTotals.get(variety) || { acres: 0, farmers: new Set() };
-    entry.acres += Number(row.acres);
-    entry.farmers.add(row.farmer_uuid);
-    varietyTotals.set(variety, entry);
-  }
-  function coverMeta(name) {
-    const entry = varietyTotals.get(name.toLowerCase());
-    if (!entry) return t("No farmers yet");
-    const farmers = entry.farmers.size;
-    return `${farmers} ${farmers === 1 ? t("farmer") : t("farmers")} · ${formatAcres(entry.acres)} ${t("acres")}`;
-  }
 
   const companyHref = `/companies/${companySlug(companyName)}`;
 
@@ -128,7 +110,7 @@ export function CompanyPage({ path, token, onSignOut, onNavigate }) {
           <span aria-hidden="true">←</span> {n(companyName)}
         </PageLink>
 
-        {error && <p className="catalogue-message" role="alert">{error}</p>}
+        {error && <p className="catalogue-message" role="alert">{t(error)}</p>}
         {!error && (!varieties || !plantings) && <SkeletonTitle />}
         {!error && (!varieties || !plantings) && (
           <SkeletonTable rows={6} columns={4} label={t("Loading planting records…")} />
@@ -210,68 +192,4 @@ export function CompanyPage({ path, token, onSignOut, onNavigate }) {
     );
   }
 
-  // ----- Company: its varieties as folders -----
-  return (
-    <section className="catalogue-page" style={paletteVars(companyName)}>
-      <PageLink className="catalogue-back" href="/dashboard" onNavigate={onNavigate}>
-        <span aria-hidden="true">←</span> {t("Dashboard")}
-      </PageLink>
-
-      {error && <p className="catalogue-message" role="alert">{error}</p>}
-      {!error && !varieties && <SkeletonCards count={4} label={t("Loading the catalogue…")} />}
-
-      {varieties && (
-        <>
-          <header className="catalogue-masthead">
-            <div className="catalogue-masthead-text">
-              <span className="catalogue-kicker">{t("Seed catalogue")}</span>
-              <h1>{n(companyName)}</h1>
-              <p>
-                {names.length} {names.length === 1 ? t("variety") : t("varieties")}
-                {plantings && (
-                  <>
-                    {" · "}
-                    {farmerCount} {farmerCount === 1 ? t("farmer") : t("farmers")}
-                    {" · "}
-                    {formatAcres(totalAcres)} {t("acres")}
-                  </>
-                )}
-              </p>
-            </div>
-            <PageLink className="catalogue-manage" href="/paddy-varieties" onNavigate={onNavigate}>
-              {t("Manage varieties")} <span aria-hidden="true">→</span>
-            </PageLink>
-          </header>
-
-          <CompanyTabs companyKey={key} active="varieties" onNavigate={onNavigate} />
-
-          {names.length ? (
-            <div className="catalog-shelf" aria-label={t("Varieties from {company}", { company: n(companyName) })}>
-              {names.map((name, index) => (
-                <CatalogCover
-                  key={name}
-                  label={n(name)}
-                  meta={plantings ? coverMeta(name) : null}
-                  href={`${companyHref}/${encodeURIComponent(name.toLowerCase())}`}
-                  onNavigate={onNavigate}
-                  colorKey={companyName}
-                  index={index}
-                />
-              ))}
-            </div>
-          ) : (
-            <div className="catalogue-empty">
-              <strong>{t("No varieties listed for {company} yet.", { company: n(companyName) })}</strong>
-              <PageLink className="catalogue-manage" href="/paddy-varieties" onNavigate={onNavigate}>
-                {t("Add a variety")} <span aria-hidden="true">→</span>
-              </PageLink>
-            </div>
-          )}
-
-          {error && <p className="catalogue-muted" role="status">{t("Planting records could not be loaded.")}</p>}
-          {!error && !plantings && <SkeletonLines lines={2} label={t("Loading planting records…")} />}
-        </>
-      )}
-    </section>
-  );
 }

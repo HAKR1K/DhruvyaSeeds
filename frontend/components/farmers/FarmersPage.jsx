@@ -13,6 +13,9 @@ export function formatAadhar(aadhar) {
   return `${digits.slice(0, 4)} ${digits.slice(4, 8)} ${digits.slice(8, 12)}`;
 }
 
+// What the directory shows for an Aadhar number until the organizer asks to see it.
+const AADHAR_MASK = "•••• •••• ••••";
+
 export function FarmersDirectory({ authenticatedRequest, reloadKey, onOpenRecords, onTotal, onSignOut }) {
   const { t, n } = useLanguage();
   const [villageFilter, setVillageFilter] = useState("all");
@@ -142,7 +145,7 @@ export function FarmersDirectory({ authenticatedRequest, reloadKey, onOpenRecord
                 aria-pressed={villageFilter === village}
                 onClick={() => setVillageFilter(village)}
               >
-                {village === "all" ? t("All villages") : village}
+                {village === "all" ? t("All villages") : n(village)}
                 <span>
                   {village === "all"
                     ? allCount
@@ -206,7 +209,7 @@ export function FarmersDirectory({ authenticatedRequest, reloadKey, onOpenRecord
       </div>
 
       {error ? (
-        <p className="directory-empty" role="alert">{error}</p>
+        <p className="directory-empty" role="alert">{t(error)}</p>
       ) : loading && !farmers.length ? (
         <SkeletonTable rows={8} columns={6} label={t("Loading farmers…")} />
       ) : farmers.length ? (
@@ -230,7 +233,7 @@ export function FarmersDirectory({ authenticatedRequest, reloadKey, onOpenRecord
               </div>
               <div className="table-scroll farmers-directory-table-scroll">
                 <table
-                  className={`farmers-table farmers-village-table${showAadhar ? "" : " hide-aadhar"}${showFarmerId ? "" : " hide-farmer-id"}`}
+                  className={`farmers-table farmers-village-table${showFarmerId ? "" : " hide-farmer-id"}`}
                 >
                   <thead>
                     <tr>
@@ -255,7 +258,7 @@ export function FarmersDirectory({ authenticatedRequest, reloadKey, onOpenRecord
                         <td>{n(farmer.father_name) || "-"}</td>
                         <td className="mono-cell">{farmer.phone_number || "-"}</td>
                         <td className="mono-cell">
-                          {formatAadhar(farmer.aadhar_number)}
+                          {showAadhar ? formatAadhar(farmer.aadhar_number) : AADHAR_MASK}
                         </td>
                         <td>
                           {farmer.emp_id ? (
@@ -272,7 +275,7 @@ export function FarmersDirectory({ authenticatedRequest, reloadKey, onOpenRecord
                           )}
                         </td>
                         <td>
-                          <span className="village-pill">{farmer.village || "-"}</span>
+                          <span className="village-pill">{n(farmer.village) || "-"}</span>
                         </td>
                         <td>
                           {farmer.companies?.length ? (
@@ -830,7 +833,7 @@ export function FarmersPage({ user, token, onSignOut, onNavigate, showCommits })
                                       <dd>
                                         {new Date(
                                           commit.created_at,
-                                        ).toLocaleDateString(lang === "te" ? "te-IN" : undefined)}
+                                        ).toLocaleDateString("en-IN")}
                                       </dd>
                                     </div>
                                   </dl>
@@ -1019,12 +1022,7 @@ export function FarmersPage({ user, token, onSignOut, onNavigate, showCommits })
           )}
 
           {isOrganizer && !commitsView && addOpen && (
-            <div
-              className="farmer-modal-backdrop"
-              onClick={(event) => {
-                if (event.target === event.currentTarget) setAddOpen(false);
-              }}
-            >
+            <div className="farmer-modal-backdrop">
               <div className="farmer-modal" role="dialog" aria-modal="true" aria-labelledby="add-farmer-heading">
                 <button
                   type="button"

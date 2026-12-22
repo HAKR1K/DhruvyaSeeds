@@ -756,12 +756,6 @@
   background: #f5efe1;
 }
 
-/* Aadhar column: kept in the table, hidden until "Show Aadhar" is on */
-.farmers-village-table.hide-aadhar th:nth-child(5),
-.farmers-village-table.hide-aadhar td:nth-child(5) {
-  display: none;
-}
-
 .directory-toggle {
   min-height: 38px;
   padding: 7px 14px;

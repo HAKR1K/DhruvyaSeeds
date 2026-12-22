@@ -3,6 +3,7 @@ import { createRoot } from "react-dom/client";
 import App from "./App.jsx";
 import { LanguageProvider } from "../components/shared/i18n.jsx";
 import { ToastHost } from "../components/shared/toast.jsx";
+import { ConfirmHost } from "../components/shared/confirm.jsx";
 import "../components/shared/i18n.css";
 import "../components/shared/feedback.css";
 import "./styles.css";
@@ -13,6 +14,7 @@ createRoot(document.getElementById("root")).render(
     <LanguageProvider>
       <App />
       <ToastHost />
+      <ConfirmHost />
     </LanguageProvider>
   </React.StrictMode>,
 );

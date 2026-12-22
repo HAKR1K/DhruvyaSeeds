@@ -1,0 +1,7 @@
+/* Visible hint shown beside a disabled action, instead of a hover-only tooltip. */
+.team-dock-hint {
+  flex-basis: 100%;
+  color: #5a5866;
+  font-size: 13px;
+  line-height: 1.4;
+}

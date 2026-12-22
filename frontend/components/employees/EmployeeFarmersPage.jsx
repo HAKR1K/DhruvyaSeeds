@@ -102,8 +102,8 @@ export function EmployeeFarmersPage({ token, employeeId, onSignOut, onNavigate }
                   <tr key={farmer.id}>
                     <td>{index + 1}</td>
                     <td><span className="records-id-chip">{farmer.farmer_id}</span></td>
-                    <td className="employee-farmers-name">{farmer.farmer_name}</td>
-                    <td><span className="village-pill">{farmer.village}</span></td>
+                    <td className="employee-farmers-name">{n(farmer.farmer_name)}</td>
+                    <td><span className="village-pill">{n(farmer.village)}</span></td>
                   </tr>
                 ))}
               </tbody>

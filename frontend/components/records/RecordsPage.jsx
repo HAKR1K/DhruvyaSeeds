@@ -6,6 +6,7 @@ import { formatCurrency, formatHours, formatRecordDate } from "../shared/formatt
 import { Message, PageLink } from "../shared/components.jsx";
 import { useLanguage } from "../shared/i18n.jsx";
 import { Pager, usePagination } from "../shared/Pager.jsx";
+import { askConfirm } from "../shared/confirm.jsx";
 import { SectionAnalysis } from "./SectionAnalysis.jsx";
 import { MoneyOverview } from "./MoneyOverview.jsx";
 import { SectionLog } from "./SectionLog.jsx";
@@ -102,6 +103,7 @@ export function RecordsPage({ user, path, token, onSignOut, onNavigate }) {
   const [varieties, setVarieties] = useState([]);
   const [formCompany, setFormCompany] = useState("");
   const [entryCompanies, setEntryCompanies] = useState([]);
+  const [companiesFailed, setCompaniesFailed] = useState(false);
   const [entry, setEntry] = useState(null);
   const [selecting, setSelecting] = useState(false);
   const [selectedId, setSelectedId] = useState("");
@@ -152,9 +154,13 @@ export function RecordsPage({ user, path, token, onSignOut, onNavigate }) {
 
   async function archiveAction(id, restore) {
     const isFertilizer = (recordData?.transactions || []).some((item) => item.id === id && item.record_type === "fertilizer");
-    if (!restore && !window.confirm(isFertilizer
-      ? t("Delete this entry? It moves to the archive and the fertilizer goes back into stock.")
-      : t("Delete this entry? It moves to the archive and can be restored from there."))) return;
+    if (!restore && !(await askConfirm({
+      text: isFertilizer
+        ? t("Delete this entry? It moves to the archive and the fertilizer goes back into stock.")
+        : t("Delete this entry? It moves to the archive and can be restored from there."),
+      confirmLabel: t("Delete"),
+      danger: true,
+    }))) return;
     setBusy(true);
     setMessage(null);
     try {
@@ -189,8 +195,11 @@ export function RecordsPage({ user, path, token, onSignOut, onNavigate }) {
           ? (result.companies || []).filter((item) => item.access === "edit").map((item) => ({ key: item.companyKey, name: item.companyName || item.companyKey }))
           : (result.companies || []).map((item) => ({ key: item.company_key, name: item.company_name }));
         setEntryCompanies(list);
+        setCompaniesFailed(false);
       } catch {
-        if (active) setEntryCompanies([]);
+        if (!active) return;
+        setEntryCompanies([]);
+        setCompaniesFailed(true);
       }
     }
     loadEntryCompanies();
@@ -229,7 +238,7 @@ export function RecordsPage({ user, path, token, onSignOut, onNavigate }) {
         if (active) setAnalysis(result);
       })
       .catch(() => {
-        if (active) setAnalysis(null);
+        if (active) setAnalysis({ failed: true });
       });
     return () => {
       active = false;
@@ -429,7 +438,10 @@ export function RecordsPage({ user, path, token, onSignOut, onNavigate }) {
       {farmer && recordData && <FarmerPlantings plantings={recordData.plantings} onNavigate={onNavigate} />}
       {!entry && <Message message={message} onClose={() => setMessage(null)} />}
       {ledgerLoading || !recordData || !summary ? (
-        <SkeletonLines lines={6} label={t("Loading farmer ledger…")} />
+        // After a failed load the error message above is enough; a loading skeleton would spin forever.
+        message?.type === "error" && !recordData ? null : (
+          <SkeletonLines lines={6} label={t("Loading farmer ledger…")} />
+        )
       ) : (
         <>
           <div className="records-detail-stack">
@@ -505,14 +517,6 @@ export function RecordsPage({ user, path, token, onSignOut, onNavigate }) {
                             : transaction.details || (transaction.interest_until
                               ? t("Interest until {date}", { date: formatRecordDate(transaction.interest_until) })
                               : "-");
-                        const quantityRate =
-                          transaction.record_type === "fertilizer"
-                            ? `${transaction.quantity} × ${transaction.package_size || t("pack")}`
-                            : transaction.record_type === "yield"
-                              ? `${t("{count} bags × {rate}/qtl", { count: Math.round(Number(transaction.quantity)), rate: numberCurrency(transaction.rate_per_unit) })}`
-                              : transaction.record_type === "loan"
-                                ? t("{rate}% per month", { rate: Number(transaction.interest_rate) })
-                                : "-";
                         const amount = numberCurrency(transaction.amount);
                         return (
                           <tr
@@ -598,11 +602,6 @@ export function RecordsPage({ user, path, token, onSignOut, onNavigate }) {
                                 <td>{transaction.rate_per_unit ? numberCurrency(transaction.rate_per_unit) : "-"}</td>
                                 <td className="records-amount-cell is-debit">{amount}</td>
                               </>
-                            ) : ["labour", "harvesting"].includes(activeSection.key) ? (
-                              <>
-                                <td className="records-amount-cell is-debit">{amount}</td>
-                                <td className="records-details-cell"><span className="records-note">{transaction.details || t(recordTypeLabels[transaction.record_type])}</span></td>
-                              </>
                             ) : activeSection.key === "yield" ? (
                               <>
                                 <td><span className={`records-type-badge type-${transaction.record_type}`}>{t(recordTypeLabels[transaction.record_type])}</span></td>
@@ -611,15 +610,7 @@ export function RecordsPage({ user, path, token, onSignOut, onNavigate }) {
                                 <td className={`records-amount-cell ${credit ? "is-credit" : "is-debit"}`}>{amount}</td>
                                 <td className="records-details-cell"><span className="records-note">{details}</span></td>
                               </>
-                            ) : (
-                              <>
-                                <td><span className={`records-type-badge type-${transaction.record_type}`}>{t(recordTypeLabels[transaction.record_type])}</span></td>
-                                <td>{quantityRate}</td>
-                                <td className="records-amount-cell is-debit">{credit ? "-" : amount}</td>
-                                <td className="records-amount-cell is-credit">{credit ? amount : "-"}</td>
-                                <td className="records-details-cell"><span className="records-note">{details}</span></td>
-                              </>
-                            )}
+                            ) : null}
                           </tr>
                         );
                       }) : (
@@ -667,7 +658,6 @@ export function RecordsPage({ user, path, token, onSignOut, onNavigate }) {
               className="records-modal records-entry-card"
               ref={dialogRef}
               onClose={() => setEntry(null)}
-              onClick={(event) => event.target === event.currentTarget && setEntry(null)}
               aria-labelledby="records-modal-title"
             >
               <div className="records-modal-body">
@@ -702,7 +692,11 @@ export function RecordsPage({ user, path, token, onSignOut, onNavigate }) {
                     </label>
                   )}
                   {!editing && companyBookTypes.has(activeRecordType) && addCompanies.length === 0 && (
-                    <p className="records-cost-hint records-form-wide">{t("This farmer is not cultivating any company you can record for yet.")}</p>
+                    <p className="records-cost-hint records-form-wide" role="alert">
+                      {companiesFailed
+                        ? t("Could not load your companies. Close this and try again.")
+                        : t("This farmer is not cultivating any company you can record for yet.")}
+                    </p>
                   )}
                   {sectionTypes.length > 1 && !editing && (
                     <fieldset className="records-type-picker records-form-wide">

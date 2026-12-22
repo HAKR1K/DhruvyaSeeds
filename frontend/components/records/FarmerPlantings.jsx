@@ -9,7 +9,7 @@ export function FarmerPlantings({ plantings, onNavigate }) {
   const rows = plantings || [];
   const totalAcres = rows.reduce((sum, row) => sum + Number(row.acres), 0);
   const formatAcres = (value) =>
-    Number(value).toLocaleString(lang === "te" ? "te-IN" : undefined, { maximumFractionDigits: 2 });
+    Number(value).toLocaleString("en-IN", { maximumFractionDigits: 2 });
 
   return (
     <section className="farmer-plantings" aria-labelledby="farmer-plantings-heading">
@@ -35,7 +35,7 @@ export function FarmerPlantings({ plantings, onNavigate }) {
               {rows.map((row) => (
                 <tr key={row.paddy_variety_id}>
                   <td>
-                    <PageLink href={`/companies/${encodeURIComponent(row.company_name.trim().toLowerCase())}`} onNavigate={onNavigate}>
+                    <PageLink href={`/companies/${encodeURIComponent(String(row.company_name ?? "").trim().toLowerCase())}`} onNavigate={onNavigate}>
                       {n(row.company_name)}
                     </PageLink>
                   </td>

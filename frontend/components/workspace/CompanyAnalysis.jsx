@@ -12,7 +12,7 @@ export function CompanyAnalysis({ token, onSignOut, onNavigate }) {
   const [data, setData] = useState(null);
   const [error, setError] = useState(null);
   const money = (value) => formatCurrency(Number(value || 0), lang);
-  const count = (value) => Number(value || 0).toLocaleString(lang === "te" ? "te-IN" : undefined, { maximumFractionDigits: 2 });
+  const count = (value) => Number(value || 0).toLocaleString("en-IN", { maximumFractionDigits: 2 });
 
   useEffect(() => {
     let active = true;
@@ -30,7 +30,7 @@ export function CompanyAnalysis({ token, onSignOut, onNavigate }) {
     };
   }, [token]);
 
-  if (error) return null;
+  if (error) return <p className="records-cost-hint" role="alert">{t("Company analysis could not be loaded.")}</p>;
   if (!data) return <SkeletonLines lines={4} label={t("Loading company analysis…")} />;
   if (!data.companies.length) return null;
 

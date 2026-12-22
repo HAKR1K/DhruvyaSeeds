@@ -4,6 +4,7 @@ import { requestJson } from "../shared/api.js";
 import { Message } from "../shared/components.jsx";
 import { formatCurrency, formatRecordDate } from "../shared/formatters.js";
 import { useLanguage } from "../shared/i18n.jsx";
+import { askConfirm } from "../shared/confirm.jsx";
 import "./fertilizers.css";
 
 export function FertilizersPage({ user, token, onSignOut }) {
@@ -13,6 +14,7 @@ export function FertilizersPage({ user, token, onSignOut }) {
     statistics: {},
   });
   const [loading, setLoading] = useState(true);
+  const [loadFailed, setLoadFailed] = useState(false);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState(null);
   const [gstMode, setGstMode] = useState("percentage");
@@ -103,7 +105,10 @@ export function FertilizersPage({ user, token, onSignOut }) {
           onSignOut();
           return;
         }
-        if (active) setMessage({ type: "error", text: error.message });
+        if (active) {
+          setLoadFailed(true);
+          setMessage({ type: "error", text: error.message });
+        }
       } finally {
         if (active) setLoading(false);
       }
@@ -178,11 +183,13 @@ export function FertilizersPage({ user, token, onSignOut }) {
   async function handleDelete(selected) {
     if (!selected) return;
     const label = `${n(selected.fertilizer_name)} (${selected.package_size})`;
-    const confirmed = window.confirm(
-      isAdmin
+    const confirmed = await askConfirm({
+      text: isAdmin
         ? t("Delete {label} from the warehouse?", { label })
         : t("Ask the Admin to approve deleting {label}?", { label }),
-    );
+      confirmLabel: isAdmin ? t("Delete") : t("Request delete"),
+      danger: isAdmin,
+    });
     if (!confirmed) return;
 
     setBusy(true);
@@ -442,7 +449,7 @@ export function FertilizersPage({ user, token, onSignOut }) {
               </div>
               </div>
               ))
-            ) : (
+            ) : loadFailed ? null : (
               <p className="directory-empty">
                 {fertilizers.length ? t("No fertilizer matches your search.") : t("No fertilizer stock added yet.")}
               </p>
@@ -453,13 +460,7 @@ export function FertilizersPage({ user, token, onSignOut }) {
       )}
 
       {isAddOpen && (
-        <div
-          className="fz-backdrop"
-          role="presentation"
-          onMouseDown={(event) => {
-            if (event.target === event.currentTarget && !busy) setIsAddOpen(false);
-          }}
-        >
+        <div className="fz-backdrop" role="presentation">
           <section
             className="fz-modal fertilizer-form-card"
             role="dialog"
@@ -472,6 +473,7 @@ export function FertilizersPage({ user, token, onSignOut }) {
                 ×
               </button>
             </div>
+              <Message message={message} />
               <form onSubmit={handleAddStock}>
                 <label>
                   {t("Fertilizer name")}
@@ -557,7 +559,6 @@ export function FertilizersPage({ user, token, onSignOut }) {
                   {busy ? t("Saving…") : editing ? t("Save changes") : t("Add to warehouse")}
                 </button>
               </form>
-            <Message message={message} />
           </section>
         </div>
       )}

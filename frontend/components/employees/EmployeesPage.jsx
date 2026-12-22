@@ -4,12 +4,15 @@ import { requestJson } from "../shared/api.js";
 import { Brand, Message, PageLink } from "../shared/components.jsx";
 import { useLanguage } from "../shared/i18n.jsx";
 import { EmployeeAccessModal } from "./EmployeeAccessModal.jsx";
+import { askConfirm } from "../shared/confirm.jsx";
 import "./employees.css";
+import "./employee-fixes.css";
 
 export function EmployeesPage({ user, token, onSignOut, onNavigate }) {
   const { t, lang, n } = useLanguage();
   const [employees, setEmployees] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [loadFailed, setLoadFailed] = useState(false);
   const [message, setMessage] = useState(null);
   const [busy, setBusy] = useState(false);
   const [search, setSearch] = useState("");
@@ -44,7 +47,10 @@ export function EmployeesPage({ user, token, onSignOut, onNavigate }) {
           onSignOut();
           return;
         }
-        if (active) setMessage({ type: "error", text: error.message });
+        if (active) {
+          setLoadFailed(true);
+          setMessage({ type: "error", text: error.message });
+        }
       } finally {
         if (active) setLoading(false);
       }
@@ -172,7 +178,12 @@ export function EmployeesPage({ user, token, onSignOut, onNavigate }) {
       restore: t("Restore {count} to the active team?", { count }),
       delete: t("Permanently delete {count}? This cannot be undone.", { count }),
     };
-    if (!window.confirm(questions[action])) return;
+    const confirmed = await askConfirm({
+      text: questions[action],
+      confirmLabel: action === "delete" ? t("Delete") : action === "archive" ? t("Archive") : t("Restore"),
+      danger: action === "delete",
+    });
+    if (!confirmed) return;
 
     setBusy(true);
     setMessage(null);
@@ -357,19 +368,21 @@ export function EmployeesPage({ user, token, onSignOut, onNavigate }) {
           <ul className={`team-grid${isSelecting ? " selecting" : ""}`} aria-label={t("Employees")}>
             {filteredEmployees.map((employee, index) => {
               const isSelected = selectedIds.includes(employee.id);
-              const joined = new Date(employee.created_at).toLocaleDateString(lang === "te" ? "te-IN" : undefined);
+              const joined = new Date(employee.created_at).toLocaleDateString("en-IN");
               return (
                 <li
                   key={employee.id}
                   className={`team-card${isSelected ? " selected" : ""}${employee.is_active ? "" : " off"}`}
                   style={{ "--i": Math.min(index, 12) }}
-                  onClick={
-                    isSelecting && !busy
-                      ? () => toggleSelected(employee.id)
-                      : !isSelecting
-                        ? () => onNavigate(`/employees/${encodeURIComponent(employee.id)}`)
-                        : undefined
-                  }
+                  onClick={(event) => {
+                    // Buttons, links and checkboxes inside the card handle their own clicks.
+                    if (event.target.closest("a, button, input, label")) return;
+                    if (isSelecting) {
+                      if (!busy) toggleSelected(employee.id);
+                    } else {
+                      onNavigate(`/employees/${encodeURIComponent(employee.id)}`);
+                    }
+                  }}
                 >
                   {isSelecting && (
                     <input
@@ -386,7 +399,15 @@ export function EmployeesPage({ user, token, onSignOut, onNavigate }) {
                     <span>{n(employee.username).charAt(0).toUpperCase()}</span>
                   </div>
                   <div className="team-card-body">
-                    <strong className="team-card-name">{employee.username}</strong>
+                    <strong className="team-card-name">
+                      {isSelecting ? (
+                        employee.username
+                      ) : (
+                        <PageLink href={`/employees/${encodeURIComponent(employee.id)}`} onNavigate={onNavigate}>
+                          {employee.username}
+                        </PageLink>
+                      )}
+                    </strong>
                     <span className="id-chip">{t("EMP")} {employee.emp_id}</span>
                     <dl>
                       <div>
@@ -418,7 +439,7 @@ export function EmployeesPage({ user, token, onSignOut, onNavigate }) {
               );
             })}
           </ul>
-        ) : (
+        ) : loadFailed ? null : (
           <div className="team-empty">
             <strong>
               {employeesInView.length
@@ -451,10 +472,12 @@ export function EmployeesPage({ user, token, onSignOut, onNavigate }) {
                 type="button"
                 onClick={() => openEditEmployeeModal(selectedEmployees[0])}
                 disabled={busy || selectedEmployees.length !== 1}
-                title={t("Select exactly one employee to update")}
               >
                 {t("Update")}
               </button>
+              {selectedEmployees.length !== 1 && (
+                <span className="team-dock-hint">{t("Select exactly one employee to update")}</span>
+              )}
               <button
                 type="button"
                 onClick={() => handleSelectedAction(selectedEmployees, "archive")}
@@ -500,15 +523,7 @@ export function EmployeesPage({ user, token, onSignOut, onNavigate }) {
       )}
 
       {isAddModalOpen && (
-        <div
-          className="employees-modal-backdrop"
-          role="presentation"
-          onMouseDown={(event) => {
-            if (event.target === event.currentTarget && !busy) {
-              closeEmployeeModal();
-            }
-          }}
-        >
+        <div className="employees-modal-backdrop" role="presentation">
           <section
             className="employees-modal"
             role="dialog"

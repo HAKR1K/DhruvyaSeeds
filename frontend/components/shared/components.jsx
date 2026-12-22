@@ -47,7 +47,11 @@ export function Message({ message, onClose }) {
   const { t } = useLanguage();
   if (!message) return null;
   return (
-    <p className={`message ${message.type}${onClose ? " has-close" : ""}`} role="status" aria-live="polite">
+    <p
+      className={`message ${message.type}${onClose ? " has-close" : ""}`}
+      role={message.type === "error" ? "alert" : "status"}
+      aria-live={message.type === "error" ? "assertive" : "polite"}
+    >
       <span>{t(message.text)}</span>
       {onClose && (
         <button type="button" className="message-ok" onClick={onClose}>{t("OK")}</button>

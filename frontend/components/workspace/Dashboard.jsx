@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { SkeletonLines } from "../shared/Skeleton.jsx";
 import { recordSections } from "../records/RecordsPage.jsx";
 import { CompanyAnalysis } from "./CompanyAnalysis.jsx";
@@ -13,6 +13,7 @@ import "./workspace-shell.css";
 export function ProfileMenu({ user, onSignOut }) {
   const { t } = useLanguage();
   const [open, setOpen] = useState(false);
+  const areaRef = useRef(null);
   const displayName = user.username || user.phone_number || t("Account");
   const roleName = user.role === "organizer" ? t("Organizer") : t("Employee");
   const profileId =
@@ -28,8 +29,18 @@ export function ProfileMenu({ user, onSignOut }) {
     return () => document.removeEventListener("keydown", closeOnEscape);
   }, []);
 
+  // A tap anywhere outside the menu closes it.
+  useEffect(() => {
+    if (!open) return undefined;
+    function closeOnOutside(event) {
+      if (!areaRef.current?.contains(event.target)) setOpen(false);
+    }
+    document.addEventListener("pointerdown", closeOnOutside);
+    return () => document.removeEventListener("pointerdown", closeOnOutside);
+  }, [open]);
+
   return (
-    <div className="profile-area">
+    <div className="profile-area" ref={areaRef}>
       <button
         className="profile-trigger"
         type="button"
@@ -86,6 +97,7 @@ const SUMMARY_URL = "/api/dashboard/summary";
 export function DashboardPage({ user, token, onNavigate, onSignOut }) {
   const { t, lang, n } = useLanguage();
   const [summary, setSummary] = useState(() => readCachedResponse(SUMMARY_URL)?.summary || null);
+  const [summaryFailed, setSummaryFailed] = useState(false);
 
   useEffect(() => {
     let active = true;
@@ -94,7 +106,9 @@ export function DashboardPage({ user, token, onNavigate, onSignOut }) {
         writeCachedResponse(SUMMARY_URL, result);
         if (active) setSummary(result.summary);
       })
-      .catch(() => {});
+      .catch(() => {
+        if (active) setSummaryFailed(true);
+      });
     return () => {
       active = false;
     };
@@ -114,13 +128,13 @@ export function DashboardPage({ user, token, onNavigate, onSignOut }) {
     <section className="workspace-dashboard" aria-label={t("Dashboard")}>
       <div className="dash-top">
         <div className="dash-hero">
-          <span>{new Date().toLocaleDateString(lang === "te" ? "te-IN" : undefined, { weekday: "long", day: "numeric", month: "long" })}</span>
+          <span>{new Date().toLocaleDateString(lang === "te" ? "te-IN-u-nu-latn" : "en-IN", { weekday: "long", day: "numeric", month: "long" })}</span>
           <h1>{t("Welcome back, {name}!", { name: n(user.username) || t("there") })}</h1>
           <p>{t("Here is how your season looks today.")}</p>
           <div className="dash-stats">
             {stats.map(([label, value, href]) => (
               <PageLink key={label} href={href} onNavigate={onNavigate}>
-                <strong>{value ?? <span className="skeleton skeleton-stat" aria-hidden="true" />}</strong>
+                <strong>{value ?? (summaryFailed ? "—" : <span className="skeleton skeleton-stat" aria-hidden="true" />)}</strong>
                 <span>{label}</span>
               </PageLink>
             ))}
@@ -139,7 +153,9 @@ export function DashboardPage({ user, token, onNavigate, onSignOut }) {
               ))}
             </ul>
           ) : (
-            summary ? <p>{t("No farmers added yet.")}</p> : <SkeletonLines lines={4} label={t("Loading…")} />
+            summary ? <p>{t("No farmers added yet.")}</p>
+            : summaryFailed ? <p className="records-cost-hint" role="alert">{t("Could not load the dashboard summary.")}</p>
+            : <SkeletonLines lines={4} label={t("Loading…")} />
           )}
         </div>
       </div>

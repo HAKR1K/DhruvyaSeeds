@@ -15,7 +15,7 @@ function groupByCompany(plantings) {
     if (!group.varieties.includes(row.variety)) group.varieties.push(row.variety);
     group.acres += Number(row.acres || 0);
   }
-  return [...groups.values()].sort((a, b) => a.name.localeCompare(b.name));
+  return [...groups.values()].sort((a, b) => String(a.name ?? "").localeCompare(String(b.name ?? "")));
 }
 
 // The top of a farmer's records: every company and variety, and the company buttons.
@@ -28,7 +28,7 @@ export function FarmerCompanyOverview({ farmer, plantings, scopedPlantings = nul
   const shown = scopedPlantings ? groupByCompany(scopedPlantings) : groups;
   const totalAcres = shown.reduce((total, group) => total + group.acres, 0);
   const formatAcres = (value) =>
-    Number(value).toLocaleString(lang === "te" ? "te-IN" : undefined, { maximumFractionDigits: 2 });
+    Number(value).toLocaleString("en-IN", { maximumFractionDigits: 2 });
   const companyHref = (key) => `/companies/${encodeURIComponent(key)}/farmers/${encodeURIComponent(farmer.id)}`;
   const allHref = `/farmers/${encodeURIComponent(farmer.id)}/records`;
 

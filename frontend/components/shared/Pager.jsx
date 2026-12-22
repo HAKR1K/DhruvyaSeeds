@@ -29,7 +29,7 @@ export function Pager({ page, pageCount, total, onPage }) {
   if (pageCount <= 1) return null;
   const from = (page - 1) * PAGE_SIZE + 1;
   const to = Math.min(page * PAGE_SIZE, total);
-  const format = (value) => value.toLocaleString(lang === "te" ? "te-IN" : "en-IN");
+  const format = (value) => value.toLocaleString("en-IN");
   return (
     <nav className="pager" aria-label={t("Pagination")}>
       <span className="pager-info">

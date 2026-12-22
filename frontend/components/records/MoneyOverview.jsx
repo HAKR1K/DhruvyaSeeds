@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { requestJson } from "../shared/api.js";
+import { SkeletonLines } from "../shared/Skeleton.jsx";
 import { formatCurrency, formatRecordDate } from "../shared/formatters.js";
 import { PageLink } from "../shared/components.jsx";
 import { useLanguage } from "../shared/i18n.jsx";
@@ -29,9 +30,9 @@ export function MoneyOverview({ token, onNavigate }) {
   }, [token]);
 
   if (error) {
-    return <p className="records-cost-hint">{t(error)}</p>;
+    return <p className="records-cost-hint" role="alert">{t(error)}</p>;
   }
-  if (!overview) return null;
+  if (!overview) return <SkeletonLines lines={6} label={t("Loading money overview…")} />;
 
   const { totals, loans, farmers = [], today, next_month: nextMonth } = overview;
   const groups = [];
@@ -73,7 +74,7 @@ export function MoneyOverview({ token, onNavigate }) {
         .map((group) => ({ ...group, totals: sumRows(group.rows) }))
     : [{ key: "all", label: "", rows: sortedFarmers, totals: sumRows(sortedFarmers) }];
   const enteredAt = (value) =>
-    new Date(value).toLocaleString(lang === "te" ? "te-IN" : undefined, { dateStyle: "medium", timeStyle: "short" });
+    new Date(value).toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" });
 
   return (
     <section className="section-analysis money-overview" aria-label={t("Analysis")}>

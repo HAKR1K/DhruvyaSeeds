@@ -1,4 +1,5 @@
 import React from "react";
+import { SkeletonLines } from "../shared/Skeleton.jsx";
 import { formatCurrency } from "../shared/formatters.js";
 import { useLanguage } from "../shared/i18n.jsx";
 
@@ -8,12 +9,14 @@ export function SectionAnalysis({ sectionKey, analysis }) {
   const { t, lang, n } = useLanguage();
   const money = (value) => formatCurrency(value, lang);
   const formatNumber = (value) =>
-    Number(value || 0).toLocaleString(lang === "te" ? "te-IN" : undefined, { maximumFractionDigits: 2 });
-
-  if (!analysis) return null;
+    Number(value || 0).toLocaleString("en-IN", { maximumFractionDigits: 2 });
 
   // Money has its own overview (MoneyOverview); this is for the company books only.
   if (sectionKey === "money") return null;
+  if (!analysis) return <SkeletonLines lines={4} label={t("Loading analysis…")} />;
+  if (analysis.failed) {
+    return <p className="records-cost-hint" role="alert">{t("Company totals could not be loaded.")}</p>;
+  }
 
   const rows = analysis.companies.map((company) => {
     const book = company.books[sectionKey];
@@ -40,6 +43,7 @@ export function SectionAnalysis({ sectionKey, analysis }) {
       <div className="section-analysis-head">
         <h2>{t("Analysis")}</h2>
         <p>{t("Totals for each company in this section.")}</p>
+        <p className="records-cost-hint">{t("A farmer who grows two companies is counted under both.")}</p>
       </div>
       <div className="section-analysis-cards">
         <div className="section-analysis-card">
@@ -78,7 +82,7 @@ export function SectionAnalysis({ sectionKey, analysis }) {
             ))}
             <tr className="section-analysis-total">
               <th scope="row">{t("Total")}</th>
-              <td className="num" title={t("A farmer who grows two companies is counted under both.")} />
+              <td className="num" />
               <td className="num" />
               <td className="num">{totals.entries}</td>
               <td className="num" />

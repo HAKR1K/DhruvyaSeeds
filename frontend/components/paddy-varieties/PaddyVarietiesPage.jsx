@@ -9,6 +9,7 @@ export function PaddyVarietiesPage({ token, onSignOut }) {
   const { t, lang, n } = useLanguage();
   const [varieties, setVarieties] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [loadFailed, setLoadFailed] = useState(false);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState(null);
   const [search, setSearch] = useState("");
@@ -39,7 +40,10 @@ export function PaddyVarietiesPage({ token, onSignOut }) {
           onSignOut();
           return;
         }
-        if (active) setMessage({ type: "error", text: error.message });
+        if (active) {
+          setLoadFailed(true);
+          setMessage({ type: "error", text: error.message });
+        }
       } finally {
         if (active) setLoading(false);
       }
@@ -83,12 +87,12 @@ export function PaddyVarietiesPage({ token, onSignOut }) {
   const filteredVarieties = varieties.filter(
     ({ company_name, variety }) =>
       !query ||
-      company_name.toLocaleLowerCase().includes(query) ||
-      variety.toLocaleLowerCase().includes(query),
+      String(company_name ?? "").toLocaleLowerCase().includes(query) ||
+      String(variety ?? "").toLocaleLowerCase().includes(query),
   );
   const groupedVarieties = new Map();
   for (const item of filteredVarieties) {
-    const companyKey = item.company_name.toLocaleLowerCase();
+    const companyKey = String(item.company_name ?? "").toLocaleLowerCase();
     if (!groupedVarieties.has(companyKey)) {
       groupedVarieties.set(companyKey, {
         companyName: item.company_name,
@@ -103,7 +107,7 @@ export function PaddyVarietiesPage({ token, onSignOut }) {
     }),
   );
   const companyCount = new Set(
-    varieties.map((item) => item.company_name.toLocaleLowerCase()),
+    varieties.map((item) => String(item.company_name ?? "").toLocaleLowerCase()),
   ).size;
 
   return (
@@ -265,7 +269,6 @@ export function PaddyVarietiesPage({ token, onSignOut }) {
                       <table className="farmers-table varieties-table">
                         <thead>
                           <tr>
-                            <th>{t("Company Name")}</th>
                             <th>{t("Variety")}</th>
                           </tr>
                         </thead>
@@ -279,7 +282,6 @@ export function PaddyVarietiesPage({ token, onSignOut }) {
                             )
                             .map((item) => (
                               <tr key={item.id}>
-                                <td>{n(item.company_name)}</td>
                                 <td>
                                   <span className="variety-name-chip">
                                     <span className="variety-name-dot" aria-hidden="true" />
@@ -298,6 +300,8 @@ export function PaddyVarietiesPage({ token, onSignOut }) {
               <p className="directory-empty">
                 {t("No companies or varieties match “{search}”.", { search: search.trim() })}
               </p>
+            ) : loadFailed ? (
+              <p className="records-cost-hint" role="alert">{t("Could not load your varieties. Refresh the page to try again.")}</p>
             ) : (
               <div className="variety-empty-state">
                 <span className="variety-empty-art" aria-hidden="true">
