@@ -57,7 +57,8 @@
 }
 
 .lp-hero { position: relative; overflow: hidden; }
-.lp-copy { position: relative; z-index: 1; display: grid; justify-items: start; gap: 22px; max-width: 760px; }
+.lp-copy { position: relative; z-index: 1; display: grid; justify-items: start; gap: 22px; width: 100%; min-width: 0; max-width: 760px; }
+.lp-copy h1, .lp-copy p { overflow-wrap: anywhere; }
 .lp-hero h1 { font-size: clamp(36px, 5vw, 60px); line-height: 1.08; letter-spacing: -0.03em; }
 .lp-copy p { max-width: 56ch; color: #d6d2ea; font-size: 18px; line-height: 1.6; }
 .lp-actions { display: flex; flex-wrap: wrap; gap: 14px; }
@@ -155,6 +156,10 @@
 }
 
 @media (max-width: 560px) {
+  .lp-nav { padding: 14px 0; }
+  .lp-nav nav { gap: 10px; }
+  .lp-brand, .lp-brand:hover, .lp-link, .lp-link:hover { font-size: 14px; }
+  .lp-hero { padding: 110px 16px 64px; }
   .lp-features { grid-template-columns: 1fr; }
   .lp-features article:last-child { grid-column: auto; }
 }
