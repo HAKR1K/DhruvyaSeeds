@@ -1,6 +1,26 @@
 import React, { useEffect, useRef, useState } from "react";
 import { requestJson } from "../shared/api.js";
 import { useLanguage } from "../shared/i18n.jsx";
+
+// Readable labels for the field names the backend stores in log details.
+const DETAIL_LABELS = {
+  actor_name: "changed by",
+  actor_role: "role",
+  farmer_name: "farmer name",
+  farmer_id: "farmer ID",
+  father_name: "father name",
+  company_name: "company",
+  record_type: "record type",
+  fertilizer_name: "fertilizer",
+  variety_name: "variety",
+  variety_count: "varieties",
+  interest_rate: "interest rate",
+  interest_amount: "interest amount",
+  yield_amount: "yield amount",
+  organizer_name: "organizer",
+  employee_id: "employee ID",
+  worker_name: "employee",
+};
 import { Message } from "../shared/components.jsx";
 import "../records/records.css";
 
@@ -49,7 +69,7 @@ export function LogsPage({ token, onSignOut }) {
     if (details.truncated) return t("Details were too long to show in full.");
     return Object.entries(details)
       .filter(([, value]) => value !== null && value !== "" && typeof value !== "object")
-      .map(([key, value]) => `${key.replace(/_/g, " ")}: ${value}`)
+      .map(([key, value]) => `${t(DETAIL_LABELS[key] || key.replace(/_/g, " "))}: ${value}`)
       .join(" · ");
   };
 
