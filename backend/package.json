@@ -1,0 +1,21 @@
+{
+  "name": "dhruvya-seeds-auth",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Organizer and employee authentication service",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "check": "node --check server.js && node --check config/db.js && node --check models/userModel.js && node --check models/farmerModel.js && node --check models/farmerRecordModel.js && node --check models/paddyVarietyModel.js && node --check models/fertilizerModel.js && node --check controllers/register.js && node --check controllers/login.js && node --check controllers/employees.js && node --check controllers/farmers.js && node --check controllers/farmerRecords.js && node --check controllers/paddyVarieties.js && node --check controllers/fertilizers.js && node --check middleware/Authentication.js && node --check middleware/requireOrganizer.js && node --check routes/authRoutes.js && node --check routes/farmerRoutes.js && node --check routes/farmerRecordRoutes.js && node --check routes/paddyVarietyRoutes.js && node --check routes/fertilizerRoutes.js && node --check routes/login.js && node --check routes/register.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "compression": "^1.8.1",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "express-rate-limit": "^8.7.6",
+    "jsonwebtoken": "^9.0.2",
+    "pg": "^8.13.1"
+  }
+}

@@ -1,0 +1,671 @@
+/* ==========================================================================
+   Fertilizer warehouse: redesigned styling
+   Drop-in replacement for the existing fertilizer CSS block.
+   Self-contained: defines its own tokens and keyframes.
+   ========================================================================== */
+
+.fertilizers-page {
+  --fz-ink: #211c3b;
+  --fz-ink-soft: #514c67;
+  --fz-muted: #7c7a8a;
+  --fz-line: #e6e1d0;
+  --fz-line-soft: #efebdc;
+  --fz-paper: #fffefa;
+  --fz-wash: #f7f4e8;
+  --fz-green: #372d6d;
+  --fz-green-deep: #272049;
+  --fz-amber: #b07a1f;
+  --fz-teal: #331d7c;
+  --fz-red: #b3342b;
+  --fz-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* ---------- Keyframes ---------- */
+
+@keyframes fz-rise {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fz-draw-y {
+  from { transform: scaleY(0); }
+  to   { transform: scaleY(1); }
+}
+
+@keyframes fz-draw-x {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+
+@keyframes fz-row-in {
+  from { opacity: 0; transform: translateX(-8px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes fz-pulse-ring {
+  0%   { box-shadow: 0 0 0 0 rgba(179, 52, 43, 0.35); }
+  70%  { box-shadow: 0 0 0 7px rgba(179, 52, 43, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(179, 52, 43, 0); }
+}
+
+@keyframes fz-sheen {
+  from { transform: translateX(-120%) skewX(-18deg); }
+  to   { transform: translateX(260%) skewX(-18deg); }
+}
+
+/* ---------- Messages ---------- */
+
+.fertilizers-page .message {
+  margin: 0 0 12px;
+  animation: fz-rise 320ms var(--fz-ease) both;
+}
+
+/* ---------- Stat cards ---------- */
+/* One orchestrated entrance: the four cards rise in sequence, and each
+   colored rule draws down once. Nothing loops. */
+
+.fertilizer-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.fertilizer-stat-card {
+  --accent: var(--fz-green);
+  position: relative;
+  min-width: 0;
+  display: grid;
+  gap: 4px;
+  padding: 12px 16px 12px 20px;
+  border: 1px solid var(--fz-line);
+  border-radius: 12px;
+  background: var(--fz-paper);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.8) inset, 0 4px 14px rgba(32, 31, 45, 0.04);
+  overflow: hidden;
+  animation: fz-rise 520ms var(--fz-ease) both;
+  transition: border-color 220ms ease, box-shadow 220ms ease, transform 220ms var(--fz-ease);
+}
+
+.fertilizer-stat-card::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 10px;
+  bottom: 10px;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background: var(--accent);
+  transform-origin: top;
+  animation: fz-draw-y 700ms var(--fz-ease) both;
+}
+
+.fertilizer-stat-card:nth-child(1) { --accent: var(--fz-amber); animation-delay: 60ms; }
+.fertilizer-stat-card:nth-child(2) { --accent: var(--fz-teal);  animation-delay: 130ms; }
+.fertilizer-stat-card:nth-child(3) { --accent: var(--fz-green); animation-delay: 200ms; }
+.fertilizer-stat-card:nth-child(4) { --accent: #282a81;         animation-delay: 270ms; }
+
+.fertilizer-stat-card:nth-child(1)::before { animation-delay: 260ms; }
+.fertilizer-stat-card:nth-child(2)::before { animation-delay: 330ms; }
+.fertilizer-stat-card:nth-child(3)::before { animation-delay: 400ms; }
+.fertilizer-stat-card:nth-child(4)::before { animation-delay: 470ms; }
+
+.fertilizer-stat-card:hover {
+  border-color: color-mix(in srgb, var(--accent) 40%, var(--fz-line));
+  box-shadow: 0 8px 22px rgba(32, 31, 45, 0.08);
+  transform: translateY(-1px);
+}
+
+.fertilizer-stat-card > span {
+  color: var(--fz-muted);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.fertilizer-stat-card > strong {
+  overflow: hidden;
+  color: var(--fz-green-deep);
+  font-size: clamp(19px, 2.1vw, 25px);
+  font-weight: 780;
+  letter-spacing: -0.035em;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Keep legacy modifier classes harmless */
+.fertilizer-stat-stock,
+.fertilizer-stat-value {
+  border-color: var(--fz-line);
+}
+
+/* ---------- Restock form: full-width horizontal bar ---------- */
+/* The old 440px column left half the screen empty. The form now spans the
+   page and lays its fields out in two compact rows. */
+
+.fertilizer-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.fertilizer-actions-single {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.fertilizer-form-card {
+  padding: 14px 16px 16px;
+  border: 1px solid var(--fz-line);
+  border-radius: 14px;
+  background: var(--fz-paper);
+  box-shadow: 0 4px 14px rgba(32, 31, 45, 0.04);
+  animation: fz-rise 560ms var(--fz-ease) 320ms both;
+}
+
+.fertilizer-form-card h2,
+.fertilizer-inventory h2 {
+  margin: 0;
+  color: var(--fz-green-deep);
+  font-size: 15px;
+  font-weight: 720;
+  letter-spacing: -0.01em;
+}
+
+.fertilizer-form-card form {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 10px 12px;
+  margin-top: 10px;
+  align-items: end;
+}
+
+/* Keep identity and stock fields together, with prices and GST below. */
+.fertilizer-form-card form > label:nth-of-type(1) { grid-column: span 4; order: 1; }
+.fertilizer-form-card form > .fertilizer-package-size { grid-column: span 4; order: 2; }
+.fertilizer-form-card form > label:last-of-type { grid-column: span 4; order: 3; }
+.fertilizer-form-card form > .fertilizer-price-fields { grid-column: span 8; order: 4; }
+.fertilizer-form-card form > .fertilizer-gst-fields { grid-column: span 8; order: 5; }
+.fertilizer-form-card form > .btn,
+.fertilizer-form-card form > button[type="submit"] { grid-column: span 4; order: 6; }
+
+.fertilizer-form-card label {
+  display: grid;
+  gap: 4px;
+  color: var(--fz-ink);
+  font-size: 11.5px;
+  font-weight: 650;
+}
+
+.fertilizer-package-size {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.fertilizer-package-label {
+  color: var(--fz-ink);
+  font-size: 11.5px;
+  font-weight: 650;
+}
+
+.fertilizer-package-fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: 8px;
+}
+
+.fertilizer-package-fields label {
+  /* Amount / Unit sub-labels sit quietly under the group label */
+  color: var(--fz-muted);
+  font-weight: 600;
+}
+
+.fertilizer-price-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 12px;
+}
+
+.fertilizer-gst-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 12px;
+}
+
+.fertilizer-form-card input,
+.fertilizer-form-card select {
+  width: 100%;
+  min-height: 36px;
+  padding: 7px 10px;
+  border: 1px solid var(--fz-line);
+  border-radius: 9px;
+  background: #fbfaf3;
+  color: var(--fz-ink);
+  font-size: 12.5px;
+  transition: border-color 180ms ease, background-color 180ms ease, box-shadow 180ms ease;
+}
+
+.fertilizer-form-card input::placeholder {
+  color: #abaab5;
+}
+
+.fertilizer-form-card input:hover,
+.fertilizer-form-card select:hover {
+  border-color: #c4c4d8;
+}
+
+.fertilizer-form-card input:focus-visible,
+.fertilizer-form-card select:focus-visible {
+  outline: none;
+  border-color: var(--fz-green);
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(55, 45, 109, 0.16);
+}
+
+/* Primary action */
+.fertilizer-form-card .btn {
+  position: relative;
+  min-height: 37px;
+  overflow: hidden;
+  border: 0;
+  border-radius: 9px;
+  background: #3d3279;
+  color: #fff;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.18) inset, 0 6px 14px rgba(39, 32, 73, 0.22);
+  transition: transform 160ms var(--fz-ease), box-shadow 200ms ease, filter 200ms ease;
+}
+
+.fertilizer-form-card .btn::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 40%;
+  background: transparent;
+  transform: translateX(-120%) skewX(-18deg);
+  pointer-events: none;
+}
+
+.fertilizer-form-card .btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  filter: brightness(1.05);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.18) inset, 0 10px 20px rgba(39, 32, 73, 0.28);
+}
+
+.fertilizer-form-card .btn:hover:not(:disabled)::after {
+  animation: fz-sheen 700ms ease;
+}
+
+.fertilizer-form-card .btn:active:not(:disabled) {
+  transform: translateY(0) scale(0.985);
+}
+
+.fertilizer-form-card .btn:focus-visible {
+  outline: 2px solid var(--fz-green);
+  outline-offset: 2px;
+}
+
+.fertilizer-form-card .btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ---------- Inventory ---------- */
+
+.fertilizer-inventory {
+  margin-bottom: 14px;
+  padding: 14px 16px 16px;
+  border: 1px solid var(--fz-line);
+  border-radius: 14px;
+  background: var(--fz-paper);
+  box-shadow: 0 4px 14px rgba(32, 31, 45, 0.04);
+  animation: fz-rise 560ms var(--fz-ease) 420ms both;
+}
+
+.fertilizer-inventory .directory-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.fertilizer-inventory-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.fertilizer-inventory .fertilizer-delete-button {
+  width: auto;
+  min-height: 30px;
+  padding: 0 10px;
+  border-color: #efcfca;
+  border-radius: 8px;
+  font-size: 10.5px;
+}
+
+.fertilizer-delete-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.48;
+}
+
+.fertilizer-inventory .meta-pill {
+  padding: 4px 11px;
+  border: 1px solid #e6dcc0;
+  border-radius: 999px;
+  background: #f8f2e3;
+  color: #765f32;
+  font-size: 11px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
+.fertilizer-inventory .meta-pill strong {
+  color: #765f32;
+}
+
+/* Table: generic selectors so this works with your existing markup */
+.fertilizer-inventory table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.fertilizer-inventory thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--fz-line);
+  background: var(--fz-wash);
+  color: var(--fz-muted);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.fertilizer-inventory thead th:first-child { border-top-left-radius: 9px; }
+.fertilizer-inventory thead th:last-child  { border-top-right-radius: 9px; }
+
+.fertilizer-inventory tbody td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--fz-line-soft);
+  color: var(--fz-ink);
+  vertical-align: middle;
+}
+
+.fertilizer-inventory tbody tr {
+  position: relative;
+  animation: fz-row-in 380ms var(--fz-ease) both;
+  transition: background-color 160ms ease;
+}
+
+.fertilizer-inventory tbody tr:nth-child(1) { animation-delay: 520ms; }
+.fertilizer-inventory tbody tr:nth-child(2) { animation-delay: 570ms; }
+.fertilizer-inventory tbody tr:nth-child(3) { animation-delay: 620ms; }
+.fertilizer-inventory tbody tr:nth-child(4) { animation-delay: 670ms; }
+.fertilizer-inventory tbody tr:nth-child(5) { animation-delay: 720ms; }
+.fertilizer-inventory tbody tr:nth-child(n+6) { animation-delay: 760ms; }
+
+.fertilizer-inventory tbody tr:hover {
+  background: #f1f1f9;
+}
+
+.fertilizer-inventory tbody tr.is-selected {
+  background: #e9e9f6;
+}
+
+.fertilizer-row-selector {
+  width: 15px;
+  min-height: 15px;
+  height: 15px;
+  margin: 0;
+  padding: 0;
+  accent-color: var(--fz-green);
+  cursor: pointer;
+}
+
+.fertilizer-inventory tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.fertilizer-inventory tbody td:first-child {
+  font-weight: 650;
+  color: var(--fz-green-deep);
+}
+
+/* Narrow screens: let the table scroll sideways instead of squashing */
+.fertilizer-inventory .table-wrap,
+.fertilizer-inventory .table-container,
+.fertilizer-inventory .directory-table {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* ---------- Stock badge ---------- */
+
+.fertilizer-stock-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 38px;
+  padding: 3px 10px;
+  border: 1px solid #cecee2;
+  border-radius: 999px;
+  background: #e9e9f4;
+  color: #353059;
+  font-size: 11px;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+}
+
+.fertilizer-stock-badge::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.75;
+}
+
+.fertilizer-stock-badge.is-empty {
+  border-color: #f0d7d2;
+  background: #fdf0ee;
+  color: #942922;
+  animation: fz-pulse-ring 2.4s ease-out 1.2s 3;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 1100px) {
+  .fertilizer-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .fertilizer-form-card form > label:nth-of-type(1),
+  .fertilizer-form-card form > .fertilizer-package-size,
+  .fertilizer-form-card form > label:last-of-type {
+    grid-column: span 6;
+  }
+
+  .fertilizer-form-card form > .fertilizer-price-fields {
+    grid-column: span 12;
+  }
+
+  .fertilizer-form-card form > .fertilizer-gst-fields {
+    grid-column: span 12;
+  }
+
+  .fertilizer-form-card form > .btn,
+  .fertilizer-form-card form > button[type="submit"] {
+    grid-column: span 6;
+  }
+}
+
+@media (max-width: 720px) {
+  .fertilizer-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .fertilizer-actions {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .fertilizer-form-card form > label:nth-of-type(1),
+  .fertilizer-form-card form > .fertilizer-package-size,
+  .fertilizer-form-card form > label:last-of-type,
+  .fertilizer-form-card form > .fertilizer-price-fields,
+  .fertilizer-form-card form > .fertilizer-gst-fields,
+  .fertilizer-form-card form > .btn,
+  .fertilizer-form-card form > button[type="submit"] {
+    grid-column: span 12;
+  }
+
+  .fertilizer-inventory {
+    padding: 12px;
+  }
+
+  .fertilizer-inventory .directory-header {
+    align-items: flex-start;
+  }
+
+  .fertilizer-inventory-actions {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+}
+
+/* ---------- Reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .fertilizers-page *,
+  .fertilizers-page *::before,
+  .fertilizers-page *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+/* ---------- Stock board ---------- */
+.fertilizers-page .fz-board { padding: 18px; }
+.fz-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 14px; }
+.fz-toolbar h2 { display: flex; flex: 1; align-items: center; gap: 10px; margin: 0; white-space: nowrap; }
+.fz-toolbar h2 span { padding: 2px 10px; border-radius: 999px; background: #f1eefd; color: #5b45e0; font-size: 12px; }
+.app-main .fz-board .fz-search { width: min(100%, 260px); min-height: 40px; padding: 0 16px; border-radius: 999px; font-size: 13px; }
+.fz-toolbar button { padding: 10px 18px; border: 0; border-radius: 999px; font: inherit; font-size: 13px; font-weight: 800; cursor: pointer; transition: transform 200ms, box-shadow 200ms; }
+.fz-toolbar button:hover:not(:disabled) { transform: translateY(-2px); }
+.fz-toolbar button:disabled { opacity: 0.4; cursor: not-allowed; }
+.fz-delete { background: #fdeeed; color: #b3342b; }
+.fz-add { background: #ffb627; color: #22123a; box-shadow: 0 10px 22px rgba(255, 138, 92, 0.35); }
+
+.fz-scroll { overflow-x: auto; border: 1px solid #ebe8f8; border-radius: 18px; }
+.fz-table { width: 100%; border-collapse: collapse; font-size: 13.5px; font-variant-numeric: tabular-nums; }
+.fz-table th, .fz-table td { padding: 13px 14px; text-align: left; white-space: nowrap; }
+.fz-table .num { text-align: right; }
+.fz-table thead th { background: #2a2163; color: #fff; font-size: 11.5px; font-weight: 800; letter-spacing: 0.07em; text-transform: uppercase; }
+.fz-table tbody tr { border-bottom: 1px solid #f0eef8; transition: background 180ms; animation: fz-row-in 420ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards; animation-delay: calc(var(--i) * 55ms); }
+.fz-table tbody tr:nth-child(even) { background: #fbfaff; }
+.fz-table tbody tr:hover { background: #f4f1ff; }
+.fz-table tbody tr.selected { background: #ece7ff; box-shadow: inset 4px 0 #5b45e0; }
+.fz-table input[type="radio"] { width: 16px; height: 16px; min-height: 0; margin: 0; accent-color: #5b45e0; }
+.fz-name { display: block; color: #171338; text-transform: uppercase; }
+.fz-size { display: inline-block; margin-top: 4px; padding: 1px 9px; border-radius: 999px; background: #f1eefd; color: #5b45e0; font-size: 11.5px; font-weight: 700; }
+.fz-table small { display: block; font-size: 11.5px; font-weight: 700; }
+.fz-table small.gain { color: #12855a; }
+.fz-table small.loss { color: #b3342b; }
+.fz-table tfoot td { border-top: 2px solid #ddd7fb; background: #f6f4ff; color: #2a2163; font-weight: 800; }
+
+.fz-stock { --bar: #25b87a; min-width: 140px; }
+.fz-stock.low { --bar: #f59e0b; }
+.fz-stock.out { --bar: #e5484d; }
+.fz-stock span { display: flex; justify-content: space-between; gap: 10px; color: #7b74a3; font-size: 11.5px; }
+.fz-stock span b { color: #171338; font-size: 13.5px; }
+.fz-stock i { display: block; height: 7px; margin-top: 5px; overflow: hidden; border-radius: 7px; background: #eceaf5; }
+.fz-stock i::after { content: ""; display: block; width: var(--w); height: 100%; border-radius: inherit; background: var(--bar); animation: fz-fill 900ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
+.fz-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+/* ---------- Add / restock dialog ---------- */
+.fz-backdrop { position: fixed; z-index: 60; inset: 0; display: grid; place-items: center; padding: 16px; background: rgba(23, 19, 56, 0.55); backdrop-filter: blur(6px); animation: fz-fade 200ms both; }
+.fz-backdrop .fz-modal.fertilizer-form-card { width: min(100%, 560px); max-height: calc(100vh - 32px); overflow-y: auto; padding: 24px; border: 0; border-radius: 28px; background: #fff; box-shadow: 0 30px 70px rgba(12, 8, 40, 0.4); animation: fz-pop 320ms cubic-bezier(0.2, 1.3, 0.3, 1) both; }
+.fz-modal-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.fz-modal .fz-modal-head h2 { margin: 0; font-size: 20px; }
+.fz-modal-head button { width: 36px; height: 36px; border: 0; border-radius: 50%; background: #f1eefd; color: #2a2163; font-size: 22px; cursor: pointer; }
+.fz-modal.fertilizer-form-card form > :is(label, div, button) { grid-column: 1 / -1; }
+.fz-modal.fertilizer-form-card form > .fertilizer-package-size,
+.fz-modal.fertilizer-form-card form > label:last-of-type { grid-column: span 6; }
+.fz-modal.fertilizer-form-card .btn { min-height: 46px; border-radius: 999px; background: #5b45e0; }
+
+@keyframes fz-fill { from { width: 0; } }
+@keyframes fz-fade { from { opacity: 0; } }
+@keyframes fz-pop { from { opacity: 0; transform: translateY(30px) scale(0.95); } }
+
+@media (max-width: 560px) {
+  .fz-modal.fertilizer-form-card form > .fertilizer-package-size,
+  .fz-modal.fertilizer-form-card form > label:last-of-type { grid-column: 1 / -1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fz-backdrop, .fz-backdrop *, .fz-table tbody tr, .fz-stock i::after { animation: none !important; transition: none !important; }
+}
+
+/* Edit button and delete approval */
+.fz-edit { background: #ece7ff; color: #3b2aa0; }
+.fz-pending { display: inline-block; margin: 4px 0 0 6px; padding: 1px 9px; border-radius: 999px; background: #fff1d6; color: #95600a; font-size: 11px; font-weight: 800; }
+.fz-requests { margin-bottom: 14px; padding: 16px 18px; border: 1px solid #ffdf9e; border-radius: 22px; background: #fff8e8; animation: fz-pop 360ms cubic-bezier(0.2, 1.2, 0.3, 1) backwards; }
+.fz-requests h2 { margin: 0 0 8px; color: #7a4d05; font-size: 15px; }
+.fz-requests ul { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.fz-requests li { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.fz-requests li > span { flex: 1; min-width: 220px; font-size: 13.5px; }
+.fz-requests button { padding: 8px 16px; border: 1px solid #e8d3a6; border-radius: 999px; background: #fff; color: #5a3d08; font: inherit; font-size: 12.5px; font-weight: 800; cursor: pointer; }
+.fz-requests button.approve { border-color: transparent; background: #d8453a; color: #fff; }
+.fz-requests button:disabled { opacity: 0.5; cursor: wait; }
+
+/* Edit mode */
+.fz-table tbody tr.selectable { cursor: pointer; }
+.fz-update { background: #5b45e0; color: #fff; }
+.fz-cancel { background: #f1eefd; color: #3b2aa0; }
+.fz-hint { padding: 0 6px; color: #5b45e0; font-size: 13px; font-weight: 800; }
+.fz-pop-in { animation: fz-pop 320ms cubic-bezier(0.2, 1.5, 0.4, 1) backwards; }
+@media (prefers-reduced-motion: reduce) { .fz-pop-in { animation: none; } }
+
+/* Centre table values */
+.app-main .fz-table :is(th, td) { text-align: center !important; }
+
+/* One section per company, plus common stock. */
+.fz-section {
+  margin-top: 22px;
+}
+
+.fz-section:first-child {
+  margin-top: 4px;
+}
+
+.fz-section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 0 0 10px;
+}
+
+.fz-section-head h3 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.fz-section-head span {
+  font-size: 0.85rem;
+  color: #5c6b5a;
+}

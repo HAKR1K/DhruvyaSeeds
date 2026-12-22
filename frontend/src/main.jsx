@@ -1,0 +1,18 @@
+import React from "react";
+import { createRoot } from "react-dom/client";
+import App from "./App.jsx";
+import { LanguageProvider } from "../components/shared/i18n.jsx";
+import { ToastHost } from "../components/shared/toast.jsx";
+import "../components/shared/i18n.css";
+import "../components/shared/feedback.css";
+import "./styles.css";
+import "../styles/modern.css";
+
+createRoot(document.getElementById("root")).render(
+  <React.StrictMode>
+    <LanguageProvider>
+      <App />
+      <ToastHost />
+    </LanguageProvider>
+  </React.StrictMode>,
+);

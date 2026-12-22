@@ -1,0 +1,13 @@
+@import "../styles.css";
+
+.auth-body,
+.app-body {
+  display: block;
+  min-height: 100vh;
+  padding: 0;
+}
+
+.auth-body #root,
+.app-body #root {
+  min-height: 100vh;
+}

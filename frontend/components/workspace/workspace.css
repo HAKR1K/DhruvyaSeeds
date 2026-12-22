@@ -1,0 +1,172 @@
+/* Authenticated Workspace */
+.app-shell {
+  min-height: 100vh;
+  background: var(--bg-canvas);
+}
+
+.dashboard-content {
+  width: min(100% - 32px, var(--container-max));
+  margin: 22px auto 32px;
+  padding: 26px;
+  border-color: #e8e4d7;
+  background: rgba(255, 254, 250, 0.94);
+  box-shadow: 0 14px 40px rgba(32, 31, 45, 0.065);
+  animation: variety-rise-in 380ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.loading-copy {
+  margin: 0;
+  color: var(--text-secondary);
+}
+
+.dashboard-empty {
+  min-height: 300px;
+}
+
+.empty-state-box {
+  min-height: 300px;
+}
+
+/* Employees Page */
+.page-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 24px;
+  margin-bottom: 24px;
+  border: 1px solid rgba(208, 184, 125, 0.3);
+  border-radius: var(--radius-lg);
+  padding: 17px 20px;
+  background: #140f2a;
+  box-shadow: 0 10px 24px rgba(20, 15, 42, 0.11);
+}
+
+.page-header:not(.variety-page-header) h1 {
+  color: #fbfaf4;
+}
+
+.page-header:not(.variety-page-header) .brand-eyebrow {
+  color: #e2c47f;
+}
+
+.page-header:not(.variety-page-header) .page-intro {
+  color: rgba(235, 235, 245, 0.76);
+}
+
+.page-intro {
+  margin-bottom: 0;
+}
+
+.page-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.meta-pill {
+  padding: 6px 11px;
+  border: 1px solid rgba(229, 218, 187, 0.28);
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(250, 249, 242, 0.82);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.meta-pill strong {
+  color: #f0d99e;
+}
+
+.employees-layout {
+  display: grid;
+  grid-template-columns: minmax(270px, 330px) minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.panel-card {
+  padding: 18px;
+  border: 1px solid #e7e4d8;
+  border-radius: var(--radius-lg);
+  background: #fffefa;
+  box-shadow: 0 5px 18px rgba(32, 31, 45, 0.035);
+}
+
+.panel-card h2 {
+  margin: 0 0 6px;
+}
+
+.panel-subtitle {
+  margin: 0 0 15px;
+  color: var(--text-secondary);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.directory-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 13px;
+}
+
+.directory-header h2 {
+  margin: 0;
+}
+
+.directory-search {
+  width: min(100%, 240px);
+  min-height: 38px;
+  padding: 8px 12px;
+  font-size: 13.5px;
+}
+
+.directory-empty {
+  margin: 8px 0 4px;
+  padding: 16px 14px;
+  border: 1px dashed var(--border-default);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  color: var(--text-muted);
+  font-size: 13px;
+  text-align: center;
+}
+
+/* Record books: hover sheen, icon tilt and arrow nudge */
+.workspace-record-grid > .workspace-record-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: transparent 32%;
+  transform: translateX(-120%);
+  transition: transform 760ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.workspace-record-grid > .workspace-record-card:hover::before { transform: translateX(120%); }
+.workspace-record-grid > .workspace-record-card:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 26px 40px rgba(39, 34, 74, 0.16);
+}
+.workspace-record-grid > .workspace-record-card .workspace-record-icon {
+  transition: transform 420ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.workspace-record-grid > .workspace-record-card:hover .workspace-record-icon {
+  transform: rotate(-9deg) scale(1.1);
+}
+.workspace-record-grid > .workspace-record-card .workspace-record-arrow {
+  transition: transform 300ms ease;
+}
+.workspace-record-grid > .workspace-record-card:hover .workspace-record-arrow {
+  transform: translateX(5px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .workspace-record-grid > .workspace-record-card,
+  .workspace-record-grid > .workspace-record-card .workspace-record-icon,
+  .workspace-record-grid > .workspace-record-card .workspace-record-arrow { transition: none; }
+  .workspace-record-grid > .workspace-record-card:hover,
+  .workspace-record-grid > .workspace-record-card:hover .workspace-record-icon { transform: none; }
+}
