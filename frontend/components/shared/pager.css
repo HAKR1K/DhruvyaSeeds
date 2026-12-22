@@ -1,0 +1,43 @@
+.pager {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  margin: 0.75rem 0 0.25rem;
+  font-size: 0.9rem;
+}
+
+.pager-info {
+  color: #6b7a70;
+}
+
+.pager-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.pager-controls button {
+  padding: 0.4rem 0.8rem;
+  border: 1px solid #c9d6cd;
+  border-radius: 999px;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.pager-controls button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.pager-controls button:not(:disabled):hover {
+  border-color: #6b7a70;
+}
+
+.pager-page {
+  font-weight: 600;
+  white-space: nowrap;
+}

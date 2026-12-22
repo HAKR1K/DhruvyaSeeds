@@ -1,0 +1,42 @@
+# Dependencies and build output
+node_modules/
+dist/
+build/
+coverage/
+
+# Secrets and local config (keep the *.example templates tracked)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Local data and backups
+backend/backups/
+backend/data/
+*.sqlite
+*.db
+
+# Installers and large binaries
+*.dmg
+*.iso
+*.zip
+*.tar
+*.tar.gz
+*.mp4
+*.mov
+
+# Logs and process files
+*.log
+npm-debug.log*
+*.pid
+
+# Editor and OS files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+

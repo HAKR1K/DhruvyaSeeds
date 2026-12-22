@@ -1,0 +1,53 @@
+.company-book-banner {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 14px;
+  padding: 16px 18px;
+}
+
+.company-book-banner p {
+  margin: 4px 0 0;
+  font-size: 0.9rem;
+  color: #4f5d4c;
+}
+
+.company-book-banner dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 10px;
+  margin: 0;
+}
+
+.company-book-banner dt {
+  font-size: 0.75rem;
+  color: #5c6b5a;
+}
+
+.company-book-banner dd {
+  margin: 2px 0 0;
+  font-weight: 600;
+}
+
+/* Companies and varieties at the top of a farmer's records. Flat fills only, kept compact. */
+.farmer-company-overview { margin-bottom: 14px; padding: 16px 20px; }
+.farmer-company-overview-head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 14px 28px; }
+.farmer-company-overview h2 { margin: 2px 0 0; font-size: 22px; }
+.farmer-company-totals { display: grid; grid-template-columns: repeat(4, auto); gap: 8px 26px; margin: 0; }
+.farmer-company-totals dt { color: #6b6588; font-size: 11px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
+.farmer-company-totals dd { margin: 2px 0 0; color: #171338; font-size: 17px; font-weight: 800; }
+.farmer-company-overview .catalogue-muted { margin: 6px 0 0; font-size: 13px; }
+.farmer-company-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+.farmer-company-tab { padding: 7px 14px; border: 1px solid #d8d3ec; border-radius: 999px; background: #fff; color: #2a2163; font-size: 14px; font-weight: 700; text-decoration: none; }
+.farmer-company-tab:hover { border-color: #2a2163; }
+.farmer-company-tab.is-active { border-color: #2a2163; background: #2a2163; color: #fff; }
+.farmer-company-tab:focus-visible { outline: 3px solid #2a2163; outline-offset: 3px; }
+.farmer-company-overview .catalogue-table th, .farmer-company-overview .catalogue-table td { padding: 7px 12px; }
+@media (max-width: 760px) { .farmer-company-totals { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* Name and details sit in the top block, on one short line */
+.farmer-company-identity { flex: 1 1 360px; min-width: 0; }
+.farmer-company-overview h2 { margin: 0 0 8px; font-size: 22px; overflow-wrap: anywhere; }
+.farmer-company-details { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; }
+.farmer-company-details div { flex: 1 1 120px; padding: 6px 14px; border-radius: 10px; background: #f1eefb; }
+.farmer-company-details dt { color: #6b6588; font-size: 10px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+.farmer-company-details dd { margin: 1px 0 0; color: #171338; font-size: 14px; font-weight: 800; }

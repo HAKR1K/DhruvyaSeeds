@@ -1,0 +1,283 @@
+.company-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 4px 0 18px;
+}
+
+.company-tab {
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid #d3ddcf;
+  background: #ffffff;
+  color: #2c4a2b;
+  text-decoration: none;
+  font-size: 0.88rem;
+  transition: background 160ms ease, color 160ms ease, border-color 160ms ease;
+}
+
+.company-tab:hover {
+  border-color: #3f8f4a;
+}
+
+.company-tab.active {
+  background: #2c5f31;
+  border-color: #2c5f31;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.company-tab:focus-visible {
+  outline: 2px solid #3f8f4a;
+  outline-offset: 2px;
+}
+
+.company-book-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .company-tab {
+    transition: none;
+  }
+}
+
+/* Company book: left page (employee, stats) */
+.company-employee {
+  display: grid;
+  gap: 8px;
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px dashed #d8cdb6;
+}
+
+.company-employee-name {
+  margin: 0;
+  font-size: 1.05rem;
+  color: var(--ink);
+}
+
+.company-employee-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.company-employee-form select {
+  min-height: 40px;
+  min-width: 180px;
+  padding: 0 10px;
+  border-radius: 10px;
+  border: 1px solid #d8cdb6;
+  background: #fff;
+  color: var(--ink);
+  font: 600 14px system-ui, sans-serif;
+}
+
+.company-employee-save {
+  min-height: 40px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--ink);
+  color: #fff;
+  font: 800 13px system-ui, sans-serif;
+  cursor: pointer;
+}
+
+.company-employee-save:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+/* Company book: right page (farmer cards) */
+.company-farmer-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.company-farmer-card {
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: inset 0 0 0 1px #e8dfcc;
+  display: grid;
+  gap: 8px;
+}
+
+.company-farmer-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.company-farmer-meta {
+  color: var(--muted);
+  font: 600 13px system-ui, sans-serif;
+}
+
+.company-variety-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.company-variety-chip {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--c-soft, #eee);
+  color: var(--c-accent, #333);
+  font: 800 11px/1 system-ui, sans-serif;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.company-farmer-totals {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0;
+}
+
+.company-farmer-totals dt {
+  font: 800 10px/1 system-ui, sans-serif;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.company-farmer-totals dd {
+  margin: 4px 0 0;
+  font: 700 14px system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+
+@media (max-width: 620px) {
+  .company-farmer-totals { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* Company book pages can use the wider spread */
+.catalogue-page.company-book-page {
+  max-width: 1240px;
+}
+
+.company-farmers-table th,
+.company-farmers-table td {
+  white-space: nowrap;
+  padding: 8px 9px;
+}
+
+/* Company farmers tab: company header on top, full-width farmers table below */
+.company-farmers-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 260px);
+  align-items: end;
+  gap: 18px 28px;
+  padding: 26px 30px;
+  border-radius: 18px;
+  background: var(--paper, #fbf8f1);
+  box-shadow: inset 8px 0 0 var(--c-from, #6b5bd6), 0 12px 28px rgba(60, 40, 10, 0.08);
+}
+
+.company-farmers-title h1 {
+  margin: 6px 0 0;
+  font-size: clamp(30px, 4vw, 44px);
+  line-height: 1.02;
+  color: var(--ink, #1f1a14);
+}
+
+.company-farmers-head .company-employee {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+
+.company-farmers-panel {
+  margin-top: 18px;
+  padding: 22px 24px;
+  border-radius: 18px;
+  background: var(--paper, #fbf8f1);
+  box-shadow: 0 12px 28px rgba(60, 40, 10, 0.07);
+}
+
+.company-farmers-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+  margin-bottom: 14px;
+}
+
+.company-farmers-toolbar h2 {
+  margin: 0;
+  font-size: 1.25rem;
+  color: var(--ink, #1f1a14);
+}
+
+.company-farmers-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.company-farmers-controls label {
+  display: grid;
+  gap: 4px;
+  font: 700 11px/1 system-ui, sans-serif;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted, #7a6f60);
+}
+
+.company-farmers-controls select {
+  min-height: 38px;
+  min-width: 170px;
+  padding: 0 10px;
+  border-radius: 10px;
+  border: 1px solid #d8cdb6;
+  background: #fff;
+  color: var(--ink, #1f1a14);
+  font: 600 14px system-ui, sans-serif;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.company-farmers-table th,
+.company-farmers-table td {
+  white-space: nowrap;
+  padding: 9px 10px;
+}
+
+.company-group-row th {
+  background: #f1e9d6;
+  color: #2a251c;
+  font: 800 13px system-ui, sans-serif;
+  text-align: left;
+  letter-spacing: 0.02em;
+}
+
+.company-group-count {
+  margin-left: 8px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--muted, #7a6f60);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+@media (max-width: 900px) {
+  .company-farmers-head {
+    grid-template-columns: 1fr;
+  }
+}

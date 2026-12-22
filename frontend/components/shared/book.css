@@ -1,0 +1,165 @@
+/* Open book: a two-page spread with a page-turn when it opens. Used by the variety page,
+   the company book and the farmer settlement page. */
+.book-spread {
+  --paper: #fbf8f1;
+  --ink: #1f1a14;
+  --muted: #7a6f60;
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  perspective: 1800px;
+  border-radius: 8px 22px 22px 8px;
+  background: #e6dcc6;
+  box-shadow: 0 30px 60px rgba(40, 25, 10, 0.2), 0 6px 14px rgba(40, 25, 10, 0.1);
+}
+
+/* The gutter where the two pages meet */
+.book-spread::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 36px;
+  transform: translateX(-50%);
+  background: transparent;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.book-page {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 14px;
+  min-width: 0;
+  padding: 40px 40px 36px;
+  background: var(--paper);
+  color: var(--ink);
+  backface-visibility: hidden;
+}
+
+.book-page-left {
+  border-radius: 8px 0 0 8px;
+  transform-origin: right center;
+  animation: book-page-left-open 900ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.book-page-right {
+  border-radius: 0 22px 22px 0;
+  transform-origin: left center;
+  animation: book-page-right-open 900ms cubic-bezier(0.2, 0.7, 0.2, 1) 140ms both;
+}
+
+/* A colour band on the outer edge of the left page, matching the company */
+.book-page-left::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 10px;
+  border-radius: 8px 0 0 8px;
+  background: var(--c-from, #6b5bd6);
+}
+
+.book-page-left h1 {
+  margin: 0;
+  font-size: clamp(34px, 4.4vw, 52px);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.book-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 28px;
+  margin: 18px 0 0;
+}
+
+.book-stats dt {
+  font: 800 11px/1 system-ui, -apple-system, "Segoe UI", sans-serif;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.book-stats dd {
+  margin: 6px 0 0;
+  font-size: 32px;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: var(--c-accent, #3b2aa0);
+}
+
+.book-page-right h2 {
+  margin: 0 0 4px;
+  font-size: 1.2rem;
+  color: var(--ink);
+}
+
+.book-page-right .catalogue-table-wrap {
+  border: 0;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: inset 0 0 0 1px #e8dfcc;
+}
+
+@keyframes book-page-left-open {
+  from { transform: rotateY(84deg); opacity: 0; }
+  to { transform: rotateY(0deg); opacity: 1; }
+}
+
+@keyframes book-page-right-open {
+  from { transform: rotateY(-84deg); opacity: 0; }
+  to { transform: rotateY(0deg); opacity: 1; }
+}
+
+/* Narrow screens: one page at a time, no 3D turn */
+@media (max-width: 760px) {
+  .book-spread { grid-template-columns: 1fr; }
+  .book-spread::after { display: none; }
+  .book-page-left { border-radius: 8px 8px 0 0; }
+  .book-page-left::before { width: auto; height: 10px; inset: 0 0 auto 0; border-radius: 8px 8px 0 0; }
+  .book-page-right { border-radius: 0 0 22px 22px; }
+  .book-page { padding: 32px 22px 26px; }
+  .book-page-left, .book-page-right { animation-name: book-page-up; }
+}
+
+@keyframes book-page-up {
+  from { transform: translateY(14px); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .book-page-left,
+  .book-page-right { animation: none; }
+}
+
+/* Wider spread for pages with tables (the farmer settlement page) */
+.book-spread-wide {
+  max-width: 1240px;
+  width: 100%;
+  margin: 0 auto;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+}
+
+.book-spread-wide .book-page-left h1 {
+  font-size: clamp(26px, 3vw, 36px);
+}
+
+.book-spread-wide .book-page-right {
+  align-content: start;
+  padding: 32px 28px;
+}
+
+/* The settlement page keeps its own profile card, so its name stays white on the dark background */
+.book-spread-wide .book-page-left .records-profile h1 {
+  color: #fff;
+  font-size: clamp(24px, 2.6vw, 32px);
+}
+
+/* A book with no left-page content shows the right page alone */
+.book-spread-wide.is-single { grid-template-columns: minmax(0, 1fr); }
+.book-spread-wide.is-single::after { display: none; }
+.book-spread-wide.is-single .book-page-right { border-radius: 22px; }

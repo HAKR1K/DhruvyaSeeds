@@ -1,0 +1,114 @@
+.home-footer-links a,
+.footer-brand {
+  color: #545260;
+}
+
+.empty-state-box {
+  display: grid;
+  place-items: center;
+  border: 1px dashed #ded8c4;
+  border-radius: var(--radius-lg);
+  background: #fffefa;
+}
+
+.empty-state-box h1 {
+  color: var(--brand-800);
+}
+
+.variety-empty-state {
+  min-height: 260px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 32px 18px;
+  border: 1px dashed #e2dcc8;
+  border-radius: 14px;
+  background: #fdfcf8;
+  text-align: center;
+}
+
+.variety-empty-art {
+  width: 74px;
+  height: 74px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 5px;
+  border: 1px solid #e8dfc7;
+  border-radius: 24px;
+  background: #f8f2e3;
+  color: #605f8b;
+  animation: variety-float 3.2s ease-in-out infinite;
+}
+
+.variety-empty-art svg {
+  width: 48px;
+  height: 48px;
+}
+
+.variety-empty-state strong {
+  color: var(--variety-forest);
+  font-size: 14px;
+}
+
+.variety-empty-state > span:last-child {
+  color: var(--text-muted);
+  font-size: 12.5px;
+}
+
+.variety-loading {
+  min-height: 250px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+.variety-loader {
+  width: 22px;
+  height: 22px;
+  border-color: #e8dfc7;
+  border-top-color: var(--variety-leaf);
+}
+
+@keyframes variety-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes variety-rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes variety-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .variety-page-header,
+  .variety-form-card,
+  .variety-directory,
+  .variety-company-group,
+  .variety-empty-art,
+  .variety-button-spinner,
+  .variety-loader {
+    animation: none;
+  }
+
+  .variety-stat,
+  .variety-submit,
+  .variety-company-group {
+    transition: none;
+  }
+}
+
