@@ -1,0 +1,130 @@
+/* Money page redesign. Money stays flat (no tilt): clear cards, one tab switch, readable amounts. */
+
+.money-stats {
+  gap: 12px;
+}
+
+.money-stat {
+  position: relative;
+  overflow: hidden;
+  padding: 16px 18px;
+  border: 1px solid #e3ddf3;
+  border-radius: 16px;
+  background: linear-gradient(180deg, #ffffff 0%, #f8f7fd 100%);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.8) inset, 0 12px 24px -18px rgba(39, 34, 74, 0.45);
+}
+
+.money-stat small {
+  letter-spacing: 0.06em;
+}
+
+.money-stat strong {
+  font-size: 22px;
+  letter-spacing: -0.01em;
+}
+
+/* The headline card: the amount still owed. */
+.money-stats .money-stat.money-stat-featured {
+  border-color: #1a113e;
+  background: linear-gradient(160deg, #241a52 0%, #1a113e 100%);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.12) inset, 0 18px 30px -18px rgba(26, 17, 62, 0.7);
+}
+
+.money-stats .money-stat-featured small,
+.money-stats .money-stat-featured span {
+  color: #d9d4f3;
+}
+
+.money-stats .money-stat-featured strong {
+  color: #ffffff;
+}
+
+/* Repaid share: gold up to how much has been repaid, track for the rest. */
+.money-progress {
+  display: block;
+  height: 8px;
+  margin-top: 10px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #ffb627 0 var(--w, 0%), rgba(255, 255, 255, 0.18) var(--w, 0%) 100%);
+}
+
+/* Tabs: one segmented control above the panel. */
+.money-tabs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 18px 0 4px;
+  padding: 4px;
+  border-radius: 999px;
+  background: #efedfa;
+}
+
+.money-tab {
+  min-height: 44px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: #3d3a57;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 180ms, color 180ms, box-shadow 180ms;
+}
+
+.money-tab:hover {
+  background: rgba(26, 17, 62, 0.06);
+}
+
+.money-tab.is-active {
+  background: #1a113e;
+  color: #ffffff;
+  box-shadow: 0 8px 16px -10px rgba(26, 17, 62, 0.8);
+}
+
+.money-tab:focus-visible {
+  outline: 3px solid #4c4185;
+  outline-offset: 2px;
+}
+
+.money-panel {
+  margin-top: 12px;
+  animation: money-panel-in 220ms ease-out backwards;
+}
+
+@keyframes money-panel-in {
+  from { opacity: 0; transform: translateY(6px); }
+}
+
+/* Names and villages read left to right; amounts stay right-aligned. */
+.app-main .money-overview table.money-log-table :is(th, td) {
+  text-align: left !important;
+}
+
+.app-main .money-overview table.money-log-table :is(th, td).num {
+  text-align: right !important;
+}
+
+/* Each farmer's total with a small bar showing their share of the group total. */
+.money-total-cell {
+  min-width: 150px;
+}
+
+.money-share {
+  display: block;
+  height: 5px;
+  margin-top: 6px;
+  margin-left: auto;
+  max-width: 140px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #5b45e0 0 var(--w, 0%), #e6e2f6 var(--w, 0%) 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .money-panel,
+  .money-tab {
+    animation: none !important;
+    transition: none !important;
+  }
+}

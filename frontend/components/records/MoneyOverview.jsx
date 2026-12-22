@@ -4,14 +4,17 @@ import { SkeletonLines } from "../shared/Skeleton.jsx";
 import { formatCurrency, formatRecordDate } from "../shared/formatters.js";
 import { PageLink } from "../shared/components.jsx";
 import { useLanguage } from "../shared/i18n.jsx";
+import "./money-redesign.css";
 
 export function MoneyOverview({ token, onNavigate }) {
   const { t, lang, n } = useLanguage();
   const money = (value) => formatCurrency(value, lang);
   const [overview, setOverview] = useState(null);
   const [error, setError] = useState(null);
-  const [showLogs, setShowLogs] = useState(false);
-  const [showAmounts, setShowAmounts] = useState(false);
+  // One view at a time: the farmer amounts open first, the loan log is the second tab.
+  const [view, setView] = useState("amounts");
+  const showAmounts = view === "amounts";
+  const showLogs = view === "logs";
   const [groupBy, setGroupBy] = useState("none");
   const [sortBy, setSortBy] = useState("name");
 
@@ -85,37 +88,39 @@ export function MoneyOverview({ token, onNavigate }) {
           {t("Interest is counted at each loan's monthly rate, to today and to the same day next month.")}
         </p>
       </div>
-      <div className="section-analysis-cards money-overview-cards">
-        <div className="section-analysis-card">
+      <div className="section-analysis-cards money-overview-cards money-stats">
+        <div className="section-analysis-card money-stat">
           <small>{t("Total principal")}</small>
           <strong>{money(totals.principal_given)}</strong>
           <span>{loans.length} {loans.length === 1 ? t("loan") : t("loans")} · {t("given")}</span>
         </div>
-        <div className="section-analysis-card">
+        <div className="section-analysis-card money-stat money-stat-featured">
           <small>{t("Principal outstanding")}</small>
           <strong>{money(totals.principal_outstanding)}</strong>
           <span>{t("After repayments: {amount}", { amount: money(totals.repaid) })}</span>
+          <i className="money-progress" aria-hidden="true" style={{ "--w": `${totals.principal_given > 0 ? Math.min(100, (totals.repaid / totals.principal_given) * 100) : 0}%` }} />
         </div>
-        <div className="section-analysis-card">
+        <div className="section-analysis-card money-stat">
           <small>{t("Interest earned till today")}</small>
           <strong>{money(totals.interest_to_today)}</strong>
           <span>{formatRecordDate(today)}</span>
         </div>
-        <div className="section-analysis-card">
+        <div className="section-analysis-card money-stat">
           <small>{t("Interest earned till next month")}</small>
           <strong>{money(totals.interest_next_month)}</strong>
           <span>{formatRecordDate(nextMonth)}</span>
         </div>
       </div>
 
-      <div className="money-toggle-row">
-        <button type="button" className="directory-toggle" aria-expanded={showLogs} onClick={() => setShowLogs((open) => !open)}>
-          {showLogs ? t("Hide logs") : t("Show logs")}
+      <div className="money-tabs" role="tablist" aria-label={t("Analysis")}>
+        <button type="button" role="tab" id="money-tab-amounts" aria-selected={showAmounts} aria-controls="money-panel" className={`money-tab${showAmounts ? " is-active" : ""}`} onClick={() => setView("amounts")}>
+          {t("Amount list")}
         </button>
-        <button type="button" className="directory-toggle" aria-expanded={showAmounts} onClick={() => setShowAmounts((open) => !open)}>
-          {showAmounts ? t("Hide amount list") : t("Amount list")}
+        <button type="button" role="tab" id="money-tab-logs" aria-selected={showLogs} aria-controls="money-panel" className={`money-tab${showLogs ? " is-active" : ""}`} onClick={() => setView("logs")}>
+          {t("Loan log")}
         </button>
       </div>
+      <div id="money-panel" role="tabpanel" className="money-panel" aria-labelledby={showLogs ? "money-tab-logs" : "money-tab-amounts"}>
 
       {showAmounts && (
         <section className="money-amount-list" aria-labelledby="money-amount-list-heading">
@@ -158,7 +163,10 @@ export function MoneyOverview({ token, onNavigate }) {
                     </tr>
                   </thead>
                   <tbody>
-                    {group.rows.map((row) => (
+                    {group.rows.map((row) => {
+                      // Bars compare farmers: each bar is measured against the largest total in this group.
+                      const largest = Math.max(0, ...group.rows.map((item) => item.total));
+                      return (
                       <tr
                         key={row.farmer_uuid}
                         className="money-row-link"
@@ -176,9 +184,13 @@ export function MoneyOverview({ token, onNavigate }) {
                         <td>{n(row.village)}</td>
                         <td className="num">{money(row.principal)}</td>
                         <td className="num">{money(row.interest)}</td>
-                        <td className="num">{money(row.total)}</td>
+                        <td className="num money-total-cell">
+                          {money(row.total)}
+                          <i className="money-share" aria-hidden="true" style={{ "--w": `${largest > 0 ? Math.max(0, Math.min(100, (row.total / largest) * 100)) : 0}%` }} />
+                        </td>
                       </tr>
-                    ))}
+                      );
+                    })}
                     <tr className="section-analysis-total">
                       <th scope="row">{groupBy === "village" ? t("Village total") : t("Total")}</th>
                       <td />
@@ -257,6 +269,7 @@ export function MoneyOverview({ token, onNavigate }) {
       ))}
         </>
       )}
+      </div>
     </section>
   );
 }
